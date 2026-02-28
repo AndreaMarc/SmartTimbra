@@ -1,0 +1,236 @@
+/* Print-specific CSS for SmartTimbra */
+/* Optimizes layout for print/PDF export */
+
+@media print {
+  /* Hide non-essential elements */
+  .navbar,
+  .header-controls,
+  .control-btn,
+  .export-buttons,
+  .dashboard-sidebar,
+  .timeline-header button,
+  .collapse-btn,
+  .back-button,
+  .filter-select,
+  .view-mode-toggle,
+  .alerts-header button,
+  .employee-card:hover,
+  .department-card:hover,
+  .site-card:hover {
+    display: none !important;
+  }
+
+  /* Reset page styles */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    color-adjust: exact !important;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-size: 12pt;
+    line-height: 1.5;
+    color: #000;
+    background: white !important;
+  }
+
+  /* Page layout */
+  @page {
+    size: A4;
+    margin: 1.5cm 1cm;
+  }
+
+  .live-attendance-dashboard {
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+
+  /* Dashboard header */
+  .dashboard-header {
+    margin-bottom: 20px !important;
+    padding: 15px !important;
+    border: 2px solid #000;
+    box-shadow: none !important;
+  }
+
+  .dashboard-header h1 {
+    font-size: 20pt !important;
+    margin: 0 !important;
+  }
+
+  .last-update {
+    font-size: 10pt !important;
+    color: #333 !important;
+  }
+
+  /* Statistics cards */
+  .attendance-stats {
+    margin-bottom: 20px !important;
+  }
+
+  .stats-grid {
+    display: grid !important;
+    grid-template-columns: repeat(4, 1fr) !important;
+    gap: 10px !important;
+  }
+
+  .stat-card {
+    page-break-inside: avoid;
+    border: 1px solid #ddd !important;
+    box-shadow: none !important;
+  }
+
+  /* Alerts panel */
+  .alerts-panel {
+    margin-bottom: 20px !important;
+    page-break-inside: avoid;
+    border: 1px solid #ddd !important;
+    box-shadow: none !important;
+  }
+
+  .alerts-panel.collapsed .alerts-content {
+    display: block !important;
+  }
+
+  /* Department/Site cards */
+  .department-cards-grid,
+  .sites-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 15px !important;
+  }
+
+  .department-card,
+  .site-card {
+    page-break-inside: avoid;
+    border: 1px solid #ddd !important;
+    box-shadow: none !important;
+  }
+
+  /* Employee cards */
+  .employee-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 10px !important;
+  }
+
+  .employee-card {
+    page-break-inside: avoid;
+    border: 1px solid #ddd !important;
+    box-shadow: none !important;
+    padding: 10px !important;
+    font-size: 10pt !important;
+  }
+
+  /* Employee list items */
+  .employee-list-item {
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  /* Detail view */
+  .department-detail-view {
+    padding: 0 !important;
+  }
+
+  .detail-header {
+    margin-bottom: 15px !important;
+    page-break-inside: avoid;
+  }
+
+  .employee-section {
+    margin-bottom: 20px !important;
+    page-break-before: auto;
+  }
+
+  /* Tables and lists */
+  .timeline-list,
+  .alerts-list,
+  .employee-list-scrollable {
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  /* Charts and progress bars - ensure colors print */
+  .presence-bar,
+  .presence-fill {
+    border: 1px solid #000;
+  }
+
+  /* Links */
+  a {
+    text-decoration: none;
+    color: #000;
+  }
+
+  a[href]:after {
+    content: none !important;
+  }
+
+  /* Backgrounds */
+  .stat-card,
+  .alert-item,
+  .employee-card,
+  .department-card,
+  .site-card {
+    background: white !important;
+  }
+
+  /* Icons and emojis */
+  .stat-icon,
+  .status-icon,
+  .alert-icon,
+  .timeline-icon,
+  .site-icon,
+  .employee-status-dot {
+    font-size: inherit;
+  }
+
+  /* Ensure colors for status indicators */
+  .status-badge.present,
+  .employee-card.present {
+    border-left: 4px solid #10b981 !important;
+  }
+
+  .status-badge.absent,
+  .employee-card.absent {
+    border-left: 4px solid #ef4444 !important;
+  }
+
+  /* Page breaks */
+  h1, h2, h3, h4, h5, h6 {
+    page-break-after: avoid;
+  }
+
+  .stat-card,
+  .department-card,
+  .site-card,
+  .employee-card,
+  .alert-item {
+    page-break-inside: avoid;
+  }
+
+  /* Remove animations */
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  /* Footer with page numbers */
+  @page {
+    @bottom-right {
+      content: "Pagina " counter(page) " di " counter(pages);
+    }
+  }
+
+  /* Add print header */
+  .dashboard-header:before {
+    content: "SmartTimbra - Presenze del " attr(data-date);
+    display: block;
+    font-size: 10pt;
+    color: #666;
+    margin-bottom: 5px;
+  }
+}

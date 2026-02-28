@@ -1,0 +1,14 @@
+C:\Projects\SmartTimbra\DemoDataLoader\bin\Debug\net9.0\DemoDataLoader.exe
+C:\Projects\SmartTimbra\DemoDataLoader\bin\Debug\net9.0\DemoDataLoader.deps.json
+C:\Projects\SmartTimbra\DemoDataLoader\bin\Debug\net9.0\DemoDataLoader.runtimeconfig.json
+C:\Projects\SmartTimbra\DemoDataLoader\bin\Debug\net9.0\DemoDataLoader.dll
+C:\Projects\SmartTimbra\DemoDataLoader\bin\Debug\net9.0\DemoDataLoader.pdb
+C:\Projects\SmartTimbra\DemoDataLoader\obj\Debug\net9.0\DemoDataLoader.GeneratedMSBuildEditorConfig.editorconfig
+C:\Projects\SmartTimbra\DemoDataLoader\obj\Debug\net9.0\DemoDataLoader.AssemblyInfoInputs.cache
+C:\Projects\SmartTimbra\DemoDataLoader\obj\Debug\net9.0\DemoDataLoader.AssemblyInfo.cs
+C:\Projects\SmartTimbra\DemoDataLoader\obj\Debug\net9.0\DemoDataLoader.csproj.CoreCompileInputs.cache
+C:\Projects\SmartTimbra\DemoDataLoader\obj\Debug\net9.0\DemoDataLoader.dll
+C:\Projects\SmartTimbra\DemoDataLoader\obj\Debug\net9.0\refint\DemoDataLoader.dll
+C:\Projects\SmartTimbra\DemoDataLoader\obj\Debug\net9.0\DemoDataLoader.pdb
+C:\Projects\SmartTimbra\DemoDataLoader\obj\Debug\net9.0\DemoDataLoader.genruntimeconfig.cache
+C:\Projects\SmartTimbra\DemoDataLoader\obj\Debug\net9.0\ref\DemoDataLoader.dll

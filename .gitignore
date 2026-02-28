@@ -1,0 +1,40 @@
+# Backend .NET
+BadgeSystem.API/bin/
+BadgeSystem.API/obj/
+BadgeSystem.API/logs/
+BadgeSystem.API/publish/
+*.user
+*.suo
+*.cache
+.vs/
+
+# Frontend React
+badge-system-frontend/node_modules/
+badge-system-frontend/dist/
+badge-system-frontend/.vite/
+badge-system-frontend/.env
+badge-system-frontend/.env.local
+badge-system-frontend/.env.production
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Secrets
+appsettings.Production.json
+*.pfx
+*.key
+nul

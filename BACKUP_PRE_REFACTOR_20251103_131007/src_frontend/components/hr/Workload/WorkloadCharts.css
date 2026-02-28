@@ -1,0 +1,243 @@
+.workload-charts {
+  padding: 20px;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+.charts-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  gap: 20px;
+}
+
+.header-content h1 {
+  font-size: 28px;
+  color: #1a1a1a;
+  margin: 0 0 8px 0;
+  font-weight: 600;
+}
+
+.header-content p {
+  color: #666;
+  margin: 0;
+  font-size: 15px;
+}
+
+.btn-back {
+  background: white;
+  border: 2px solid #e5e7eb;
+  color: #1a1a1a;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.btn-back:hover {
+  border-color: #4f46e5;
+  color: #4f46e5;
+  transform: translateX(-4px);
+}
+
+/* Period Selector */
+.period-selector {
+  background: white;
+  border-radius: 12px;
+  padding: 20px 24px;
+  margin-bottom: 24px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.period-selector label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1a1a1a;
+}
+
+.period-inputs {
+  display: flex;
+  gap: 12px;
+}
+
+.period-inputs select {
+  padding: 10px 16px;
+  border: 2px solid #e5e7eb;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #1a1a1a;
+  font-weight: 500;
+  background: white;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.period-inputs select:focus {
+  outline: none;
+  border-color: #4f46e5;
+}
+
+/* Charts Grid */
+.charts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+  gap: 24px;
+}
+
+.chart-card {
+  background: white;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  transition: all 0.3s;
+}
+
+.chart-card:hover {
+  box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+  transform: translateY(-2px);
+}
+
+.chart-card.full-width {
+  grid-column: 1 / -1;
+}
+
+.chart-card h2 {
+  font-size: 18px;
+  color: #1a1a1a;
+  margin: 0 0 20px 0;
+  font-weight: 600;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #e5e7eb;
+}
+
+.chart-container {
+  width: 100%;
+  min-height: 300px;
+}
+
+/* Recharts Customization */
+.chart-card .recharts-wrapper {
+  font-family: inherit;
+}
+
+.chart-card .recharts-cartesian-axis-tick-value {
+  fill: #666;
+  font-size: 12px;
+}
+
+.chart-card .recharts-legend-wrapper {
+  padding-top: 10px;
+}
+
+.chart-card .recharts-legend-item-text {
+  color: #1a1a1a !important;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.chart-card .recharts-tooltip-wrapper {
+  outline: none;
+}
+
+.chart-card .recharts-default-tooltip {
+  background: white !important;
+  border: 2px solid #e5e7eb !important;
+  border-radius: 8px !important;
+  padding: 12px !important;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15) !important;
+}
+
+.chart-card .recharts-tooltip-label {
+  color: #1a1a1a !important;
+  font-weight: 600 !important;
+  margin-bottom: 6px !important;
+}
+
+.chart-card .recharts-tooltip-item {
+  color: #666 !important;
+  font-size: 13px !important;
+}
+
+/* Loading & Error */
+.loading {
+  text-align: center;
+  padding: 60px 20px;
+  color: #666;
+  font-size: 16px;
+}
+
+.error-message {
+  background: #fee2e2;
+  color: #991b1b;
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  border-left: 4px solid #ef4444;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .charts-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .chart-card {
+    grid-column: 1;
+  }
+}
+
+@media (max-width: 768px) {
+  .workload-charts {
+    padding: 15px;
+  }
+
+  .charts-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .period-selector {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .charts-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .chart-card h2 {
+    font-size: 16px;
+  }
+
+  .chart-container {
+    min-height: 250px;
+  }
+
+  /* Make charts more responsive on mobile */
+  .chart-card .recharts-wrapper {
+    font-size: 11px;
+  }
+
+  .chart-card .recharts-cartesian-axis-tick-value {
+    font-size: 10px;
+  }
+}
+
+/* Print Styles */
+@media print {
+  .btn-back {
+    display: none;
+  }
+
+  .chart-card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}

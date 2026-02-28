@@ -1,0 +1,168 @@
+.attendance-stats {
+  width: 100%;
+  margin-bottom: 24px;
+}
+
+.stats-loading {
+  text-align: center;
+  padding: 40px;
+  color: #6b7280;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.stat-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 24px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
+}
+
+/* Icon */
+.stat-icon {
+  font-size: 40px;
+  flex-shrink: 0;
+}
+
+/* Content */
+.stat-content {
+  flex: 1;
+}
+
+.stat-value {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.stat-label {
+  font-size: 14px;
+  color: #6b7280;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.stat-sublabel {
+  font-size: 12px;
+  color: #9ca3af;
+  font-weight: 400;
+  margin-top: 2px;
+}
+
+/* Card Colors */
+.stat-card.total {
+  border-left: 4px solid #4f46e5;
+}
+
+.stat-card.total .stat-value {
+  color: #4f46e5;
+}
+
+.stat-card.expected {
+  border-left: 4px solid #3b82f6;
+}
+
+.stat-card.expected .stat-value {
+  color: #3b82f6;
+}
+
+.stat-card.present {
+  border-left: 4px solid #10b981;
+}
+
+.stat-card.present .stat-value {
+  color: #10b981;
+}
+
+.stat-card.absent {
+  border-left: 4px solid #ef4444;
+}
+
+.stat-card.absent .stat-value {
+  color: #ef4444;
+}
+
+.stat-card.off-duty {
+  border-left: 4px solid #f59e0b;
+}
+
+.stat-card.off-duty .stat-value {
+  color: #f59e0b;
+}
+
+.stat-card.percentage {
+  border-left: 4px solid #f59e0b;
+}
+
+/* Percentage Status Colors */
+.stat-card.percentage.excellent {
+  border-left-color: #10b981;
+}
+
+.stat-card.percentage.excellent .stat-value {
+  color: #10b981;
+}
+
+.stat-card.percentage.good {
+  border-left-color: #3b82f6;
+}
+
+.stat-card.percentage.good .stat-value {
+  color: #3b82f6;
+}
+
+.stat-card.percentage.fair {
+  border-left-color: #f59e0b;
+}
+
+.stat-card.percentage.fair .stat-value {
+  color: #f59e0b;
+}
+
+.stat-card.percentage.poor {
+  border-left-color: #ef4444;
+}
+
+.stat-card.percentage.poor .stat-value {
+  color: #ef4444;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stat-card {
+    padding: 20px;
+  }
+
+  .stat-icon {
+    font-size: 32px;
+  }
+
+  .stat-value {
+    font-size: 28px;
+  }
+}

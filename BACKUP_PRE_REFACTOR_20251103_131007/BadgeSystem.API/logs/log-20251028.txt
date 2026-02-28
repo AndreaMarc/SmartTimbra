@@ -1,0 +1,1590 @@
+2025-10-28 16:26:35.553 +01:00 [INF] Executed DbCommand (7ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT CASE WHEN COUNT(*) = 0 THEN FALSE ELSE TRUE END
+FROM information_schema.tables
+WHERE table_type = 'BASE TABLE' AND table_schema = 'BadgeSystemDB'
+2025-10-28 16:26:35.912 +01:00 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM `Users` AS `u`)
+2025-10-28 16:26:35.916 +01:00 [INF] Seeding initial data...
+2025-10-28 16:26:36.485 +01:00 [INF] Executed DbCommand (28ms) [Parameters=[@p0='?' (DbType = DateTime), @p1='?' (Size = 500), @p2='?' (DbType = Int32), @p3='?' (Size = 100), @p4='?' (DbType = DateTime), @p5='?' (Size = 50), @p6='?' (DbType = DateTime), @p7='?' (DbType = Int32), @p8='?' (DbType = Int32), @p9='?' (DbType = Int32), @p10='?' (Size = 100), @p11='?' (Size = 50), @p12='?' (DbType = Boolean), @p13='?' (Size = 50), @p14='?' (Size = 4000), @p15='?' (Size = 20), @p16='?' (DbType = DateTime), @p17='?' (Size = 50)], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO `Departments` (`CreatedAt`, `Description`, `ManagerId`, `Name`, `UpdatedAt`)
+VALUES (@p0, @p1, @p2, @p3, @p4);
+SELECT `Id`
+FROM `Departments`
+WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+
+INSERT INTO `Users` (`BadgeCode`, `CreatedAt`, `CurrentWorkScheduleId`, `DefaultSiteId`, `DepartmentId`, `Email`, `FirstName`, `IsActive`, `LastName`, `PasswordHash`, `Role`, `UpdatedAt`, `Username`)
+VALUES (@p5, @p6, @p7, @p8, @p9, @p10, @p11, @p12, @p13, @p14, @p15, @p16, @p17);
+SELECT `Id`
+FROM `Users`
+WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+2025-10-28 16:26:36.696 +01:00 [INF] Executed DbCommand (5ms) [Parameters=[@p0='?' (Size = 50), @p1='?' (DbType = DateTime), @p2='?' (DbType = Int32), @p3='?' (DbType = Int32), @p4='?' (DbType = Int32), @p5='?' (Size = 100), @p6='?' (Size = 50), @p7='?' (DbType = Boolean), @p8='?' (Size = 50), @p9='?' (Size = 4000), @p10='?' (Size = 20), @p11='?' (DbType = DateTime), @p12='?' (Size = 50)], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO `Users` (`BadgeCode`, `CreatedAt`, `CurrentWorkScheduleId`, `DefaultSiteId`, `DepartmentId`, `Email`, `FirstName`, `IsActive`, `LastName`, `PasswordHash`, `Role`, `UpdatedAt`, `Username`)
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9, @p10, @p11, @p12);
+SELECT `Id`
+FROM `Users`
+WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+2025-10-28 16:26:36.878 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[@p1='?' (DbType = Int32), @p0='?' (DbType = Int32), @p2='?' (Size = 50), @p3='?' (DbType = DateTime), @p4='?' (DbType = Int32), @p5='?' (DbType = Int32), @p6='?' (DbType = Int32), @p7='?' (Size = 100), @p8='?' (Size = 50), @p9='?' (DbType = Boolean), @p10='?' (Size = 50), @p11='?' (Size = 4000), @p12='?' (Size = 20), @p13='?' (DbType = DateTime), @p14='?' (Size = 50)], CommandType='"Text"', CommandTimeout='30']
+UPDATE `Departments` SET `ManagerId` = @p0
+WHERE `Id` = @p1;
+SELECT ROW_COUNT();
+
+INSERT INTO `Users` (`BadgeCode`, `CreatedAt`, `CurrentWorkScheduleId`, `DefaultSiteId`, `DepartmentId`, `Email`, `FirstName`, `IsActive`, `LastName`, `PasswordHash`, `Role`, `UpdatedAt`, `Username`)
+VALUES (@p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9, @p10, @p11, @p12, @p13, @p14);
+SELECT `Id`
+FROM `Users`
+WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+2025-10-28 16:26:36.884 +01:00 [INF] Initial data seeded successfully!
+2025-10-28 16:26:36.884 +01:00 [INF] Admin credentials - Username: admin, Password: admin123
+2025-10-28 16:26:36.884 +01:00 [INF] Manager credentials - Username: manager, Password: manager123
+2025-10-28 16:26:36.884 +01:00 [INF] Employee credentials - Username: employee, Password: employee123
+2025-10-28 16:26:36.886 +01:00 [INF] Badge System API started successfully!
+2025-10-28 16:26:36.915 +01:00 [INF] User profile is available. Using 'C:\Users\andrea.marcelli\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2025-10-28 16:26:37.046 +01:00 [INF] Now listening on: http://localhost:5000
+2025-10-28 16:26:37.047 +01:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-10-28 16:26:37.048 +01:00 [INF] Hosting environment: Production
+2025-10-28 16:26:37.048 +01:00 [INF] Content root path: C:\Repos\SmartTimbra\BadgeSystem.API
+2025-10-28 16:27:27.610 +01:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/swagger - null null
+2025-10-28 16:27:27.652 +01:00 [WRN] Failed to determine the https port for redirect.
+2025-10-28 16:27:27.999 +01:00 [INF] HTTP GET /swagger responded 404 in 347.5015 ms
+2025-10-28 16:27:28.067 +01:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/swagger - 404 0 null 460.4376ms
+2025-10-28 16:27:28.071 +01:00 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:5000/swagger, Response status code: 404
+2025-10-28 16:27:34.311 +01:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/swagger - null null
+2025-10-28 16:27:34.331 +01:00 [INF] HTTP GET /swagger responded 404 in 19.3389 ms
+2025-10-28 16:27:34.332 +01:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/swagger - 404 0 null 20.7596ms
+2025-10-28 16:27:34.332 +01:00 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:5000/swagger, Response status code: 404
+2025-10-28 16:27:51.030 +01:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/swagger/index.html - null null
+2025-10-28 16:27:51.044 +01:00 [INF] HTTP GET /swagger/index.html responded 404 in 13.7039 ms
+2025-10-28 16:27:51.045 +01:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/swagger/index.html - 404 0 null 14.4766ms
+2025-10-28 16:27:51.045 +01:00 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:5000/swagger/index.html, Response status code: 404
+2025-10-28 16:27:57.792 +01:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/swagger/index.html - null null
+2025-10-28 16:27:57.797 +01:00 [INF] HTTP GET /swagger/index.html responded 404 in 4.7574 ms
+2025-10-28 16:27:57.798 +01:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/swagger/index.html - 404 0 null 5.5966ms
+2025-10-28 16:27:57.798 +01:00 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:5000/swagger/index.html, Response status code: 404
+2025-10-28 16:30:24.971 +01:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/swagger/index.html - null null
+2025-10-28 16:30:24.976 +01:00 [INF] HTTP GET /swagger/index.html responded 404 in 4.3435 ms
+2025-10-28 16:30:24.976 +01:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/swagger/index.html - 404 0 null 5.0447ms
+2025-10-28 16:30:24.976 +01:00 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:5000/swagger/index.html, Response status code: 404
+2025-10-28 16:30:25.911 +01:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/swagger/index.html - null null
+2025-10-28 16:30:25.916 +01:00 [INF] HTTP GET /swagger/index.html responded 404 in 4.2986 ms
+2025-10-28 16:30:25.916 +01:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/swagger/index.html - 404 0 null 4.8399ms
+2025-10-28 16:30:25.916 +01:00 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:5000/swagger/index.html, Response status code: 404
+2025-10-28 16:30:26.367 +01:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/swagger/index.html - null null
+2025-10-28 16:30:26.377 +01:00 [INF] HTTP GET /swagger/index.html responded 404 in 9.4445 ms
+2025-10-28 16:30:26.377 +01:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/swagger/index.html - 404 0 null 10.3836ms
+2025-10-28 16:30:26.378 +01:00 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:5000/swagger/index.html, Response status code: 404
+2025-10-28 16:30:26.589 +01:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/swagger/index.html - null null
+2025-10-28 16:30:26.593 +01:00 [INF] HTTP GET /swagger/index.html responded 404 in 3.7848 ms
+2025-10-28 16:30:26.594 +01:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/swagger/index.html - 404 0 null 4.4896ms
+2025-10-28 16:30:26.594 +01:00 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:5000/swagger/index.html, Response status code: 404
+2025-10-28 16:30:26.768 +01:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/swagger/index.html - null null
+2025-10-28 16:30:26.779 +01:00 [INF] HTTP GET /swagger/index.html responded 404 in 11.2375 ms
+2025-10-28 16:30:26.780 +01:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/swagger/index.html - 404 0 null 11.8564ms
+2025-10-28 16:30:26.780 +01:00 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:5000/swagger/index.html, Response status code: 404
+2025-10-28 16:30:26.959 +01:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/swagger/index.html - null null
+2025-10-28 16:30:26.964 +01:00 [INF] HTTP GET /swagger/index.html responded 404 in 5.0305 ms
+2025-10-28 16:30:26.965 +01:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/swagger/index.html - 404 0 null 5.5402ms
+2025-10-28 16:30:26.965 +01:00 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:5000/swagger/index.html, Response status code: 404
+2025-10-28 16:35:11.838 +01:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/swagger/index.html - null null
+2025-10-28 16:35:11.865 +01:00 [INF] HTTP GET /swagger/index.html responded 404 in 25.3945 ms
+2025-10-28 16:35:11.867 +01:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/swagger/index.html - 404 0 null 29.471ms
+2025-10-28 16:35:11.867 +01:00 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:5000/swagger/index.html, Response status code: 404
+2025-10-28 16:36:23.429 +01:00 [INF] Executed DbCommand (8ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT CASE WHEN COUNT(*) = 0 THEN FALSE ELSE TRUE END
+FROM information_schema.tables
+WHERE table_type = 'BASE TABLE' AND table_schema = 'BadgeSystemDB'
+2025-10-28 16:36:23.768 +01:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM `Users` AS `u`)
+2025-10-28 16:36:23.775 +01:00 [INF] Badge System API started successfully!
+2025-10-28 16:36:23.808 +01:00 [INF] User profile is available. Using 'C:\Users\andrea.marcelli\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2025-10-28 16:36:23.907 +01:00 [INF] Now listening on: http://localhost:5000
+2025-10-28 16:36:23.909 +01:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-10-28 16:36:23.909 +01:00 [INF] Hosting environment: Production
+2025-10-28 16:36:23.909 +01:00 [INF] Content root path: C:\Repos\SmartTimbra\BadgeSystem.API
+2025-10-28 16:37:48.706 +01:00 [INF] Executed DbCommand (7ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT CASE WHEN COUNT(*) = 0 THEN FALSE ELSE TRUE END
+FROM information_schema.tables
+WHERE table_type = 'BASE TABLE' AND table_schema = 'BadgeSystemDB'
+2025-10-28 16:37:48.968 +01:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM `Users` AS `u`)
+2025-10-28 16:37:48.980 +01:00 [INF] Badge System API started successfully!
+2025-10-28 16:37:49.045 +01:00 [INF] User profile is available. Using 'C:\Users\andrea.marcelli\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2025-10-28 16:37:49.272 +01:00 [INF] Now listening on: http://localhost:5000
+2025-10-28 16:37:49.274 +01:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-10-28 16:37:49.274 +01:00 [INF] Hosting environment: Development
+2025-10-28 16:37:49.274 +01:00 [INF] Content root path: C:\Repos\SmartTimbra\BadgeSystem.API
+2025-10-28 16:38:27.721 +01:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/swagger/index.html - null null
+2025-10-28 16:38:27.764 +01:00 [WRN] Failed to determine the https port for redirect.
+2025-10-28 16:38:27.812 +01:00 [INF] HTTP GET /swagger/index.html responded 404 in 48.4249 ms
+2025-10-28 16:38:27.823 +01:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/swagger/index.html - 404 0 null 104.0047ms
+2025-10-28 16:38:27.825 +01:00 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:5000/swagger/index.html, Response status code: 404
+2025-10-28 16:38:28.690 +01:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/swagger/index.html - null null
+2025-10-28 16:38:28.702 +01:00 [INF] HTTP GET /swagger/index.html responded 404 in 10.2584 ms
+2025-10-28 16:38:28.703 +01:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/swagger/index.html - 404 0 null 12.7637ms
+2025-10-28 16:38:28.703 +01:00 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:5000/swagger/index.html, Response status code: 404
+2025-10-28 16:38:29.482 +01:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/swagger/index.html - null null
+2025-10-28 16:38:29.492 +01:00 [INF] HTTP GET /swagger/index.html responded 404 in 8.5835 ms
+2025-10-28 16:38:29.493 +01:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/swagger/index.html - 404 0 null 10.2735ms
+2025-10-28 16:38:29.493 +01:00 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:5000/swagger/index.html, Response status code: 404
+2025-10-28 16:38:29.684 +01:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/swagger/index.html - null null
+2025-10-28 16:38:29.690 +01:00 [INF] HTTP GET /swagger/index.html responded 404 in 4.3560 ms
+2025-10-28 16:38:29.690 +01:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/swagger/index.html - 404 0 null 5.4522ms
+2025-10-28 16:38:29.690 +01:00 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:5000/swagger/index.html, Response status code: 404
+2025-10-28 16:38:29.843 +01:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/swagger/index.html - null null
+2025-10-28 16:38:29.848 +01:00 [INF] HTTP GET /swagger/index.html responded 404 in 4.2076 ms
+2025-10-28 16:38:29.848 +01:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/swagger/index.html - 404 0 null 5.2755ms
+2025-10-28 16:38:29.849 +01:00 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:5000/swagger/index.html, Response status code: 404
+2025-10-28 16:38:30.017 +01:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/swagger/index.html - null null
+2025-10-28 16:38:30.021 +01:00 [INF] HTTP GET /swagger/index.html responded 404 in 3.9178 ms
+2025-10-28 16:38:30.021 +01:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/swagger/index.html - 404 0 null 4.7692ms
+2025-10-28 16:38:30.021 +01:00 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:5000/swagger/index.html, Response status code: 404
+2025-10-28 16:38:30.177 +01:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/swagger/index.html - null null
+2025-10-28 16:38:30.182 +01:00 [INF] HTTP GET /swagger/index.html responded 404 in 3.7635 ms
+2025-10-28 16:38:30.182 +01:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/swagger/index.html - 404 0 null 4.9508ms
+2025-10-28 16:38:30.183 +01:00 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:5000/swagger/index.html, Response status code: 404
+2025-10-28 16:38:47.437 +01:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/ - null null
+2025-10-28 16:38:47.439 +01:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/ - 301 0 null 1.5724ms
+2025-10-28 16:38:47.458 +01:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/index.html - null null
+2025-10-28 16:38:47.520 +01:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/index.html - 200 null text/html;charset=utf-8 62.2152ms
+2025-10-28 16:38:47.613 +01:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/swagger-ui.css - null null
+2025-10-28 16:38:47.626 +01:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/index.css - null null
+2025-10-28 16:38:47.628 +01:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/swagger-ui-bundle.js - null null
+2025-10-28 16:38:47.629 +01:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/swagger-ui-standalone-preset.js - null null
+2025-10-28 16:38:47.631 +01:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/index.js - null null
+2025-10-28 16:38:47.633 +01:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/index.js - 200 null application/javascript;charset=utf-8 2.0758ms
+2025-10-28 16:38:47.635 +01:00 [INF] Sending file. Request path: '/index.css'. Physical path: 'N/A'
+2025-10-28 16:38:47.636 +01:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/index.css - 200 202 text/css 9.8349ms
+2025-10-28 16:38:47.641 +01:00 [INF] Sending file. Request path: '/swagger-ui.css'. Physical path: 'N/A'
+2025-10-28 16:38:47.643 +01:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/swagger-ui.css - 200 152034 text/css 29.8696ms
+2025-10-28 16:38:47.643 +01:00 [INF] Sending file. Request path: '/swagger-ui-standalone-preset.js'. Physical path: 'N/A'
+2025-10-28 16:38:47.644 +01:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/swagger-ui-standalone-preset.js - 200 230293 text/javascript 15.0198ms
+2025-10-28 16:38:47.673 +01:00 [INF] Sending file. Request path: '/swagger-ui-bundle.js'. Physical path: 'N/A'
+2025-10-28 16:38:47.674 +01:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/swagger-ui-bundle.js - 200 1452753 text/javascript 46.0383ms
+2025-10-28 16:38:47.952 +01:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/swagger/v1/swagger.json - null null
+2025-10-28 16:38:47.981 +01:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/favicon-32x32.png - null null
+2025-10-28 16:38:47.982 +01:00 [INF] Sending file. Request path: '/favicon-32x32.png'. Physical path: 'N/A'
+2025-10-28 16:38:47.983 +01:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/favicon-32x32.png - 200 628 image/png 1.1752ms
+2025-10-28 16:38:48.097 +01:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 145.0532ms
+2025-10-28 17:14:03.349 +01:00 [INF] Executed DbCommand (7ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT CASE WHEN COUNT(*) = 0 THEN FALSE ELSE TRUE END
+FROM information_schema.tables
+WHERE table_type = 'BASE TABLE' AND table_schema = 'BadgeSystemDB'
+2025-10-28 17:14:03.633 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM `Users` AS `u`)
+2025-10-28 17:14:03.637 +01:00 [INF] Badge System API started successfully!
+2025-10-28 17:14:03.657 +01:00 [INF] User profile is available. Using 'C:\Users\andrea.marcelli\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2025-10-28 17:14:03.808 +01:00 [INF] Now listening on: http://localhost:5000
+2025-10-28 17:14:03.810 +01:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-10-28 17:14:03.810 +01:00 [INF] Hosting environment: Development
+2025-10-28 17:14:03.811 +01:00 [INF] Content root path: C:\Repos\SmartTimbra\BadgeSystem.API
+2025-10-28 17:18:11.607 +01:00 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5000/api/auth/login - null null
+2025-10-28 17:18:11.639 +01:00 [WRN] Failed to determine the https port for redirect.
+2025-10-28 17:18:11.640 +01:00 [INF] CORS policy execution failed.
+2025-10-28 17:18:11.640 +01:00 [INF] Request origin http://localhost:5174 does not have permission to access the resource.
+2025-10-28 17:18:11.641 +01:00 [INF] HTTP OPTIONS /api/auth/login responded 204 in 2.7557 ms
+2025-10-28 17:18:11.667 +01:00 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5000/api/auth/login - 204 null null 61.1247ms
+2025-10-28 17:19:09.902 +01:00 [INF] Executed DbCommand (5ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT CASE WHEN COUNT(*) = 0 THEN FALSE ELSE TRUE END
+FROM information_schema.tables
+WHERE table_type = 'BASE TABLE' AND table_schema = 'BadgeSystemDB'
+2025-10-28 17:19:10.097 +01:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM `Users` AS `u`)
+2025-10-28 17:19:10.100 +01:00 [INF] Badge System API started successfully!
+2025-10-28 17:19:10.121 +01:00 [INF] User profile is available. Using 'C:\Users\andrea.marcelli\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2025-10-28 17:19:10.184 +01:00 [INF] Now listening on: http://localhost:5000
+2025-10-28 17:19:10.186 +01:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-10-28 17:19:10.186 +01:00 [INF] Hosting environment: Development
+2025-10-28 17:19:10.186 +01:00 [INF] Content root path: C:\Repos\SmartTimbra\BadgeSystem.API
+2025-10-28 17:20:10.348 +01:00 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5000/api/auth/login - null null
+2025-10-28 17:20:10.379 +01:00 [WRN] Failed to determine the https port for redirect.
+2025-10-28 17:20:10.380 +01:00 [INF] CORS policy execution successful.
+2025-10-28 17:20:10.383 +01:00 [INF] HTTP OPTIONS /api/auth/login responded 204 in 4.2126 ms
+2025-10-28 17:20:10.389 +01:00 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5000/api/auth/login - 204 null null 41.386ms
+2025-10-28 17:20:10.396 +01:00 [INF] Request starting HTTP/1.1 POST http://localhost:5000/api/auth/login - application/json 42
+2025-10-28 17:20:10.398 +01:00 [INF] CORS policy execution successful.
+2025-10-28 17:20:10.567 +01:00 [INF] Executing endpoint 'BadgeSystem.API.Controllers.AuthController.Login (BadgeSystem.API)'
+2025-10-28 17:20:10.581 +01:00 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(BadgeSystem.API.Models.Requests.LoginRequest) on controller BadgeSystem.API.Controllers.AuthController (BadgeSystem.API).
+2025-10-28 17:20:10.762 +01:00 [INF] Executed DbCommand (21ms) [Parameters=[@__request_Username_0='?' (Size = 50)], CommandType='"Text"', CommandTimeout='30']
+SELECT `u`.`Id`, `u`.`BadgeCode`, `u`.`CreatedAt`, `u`.`CurrentWorkScheduleId`, `u`.`DefaultSiteId`, `u`.`DepartmentId`, `u`.`Email`, `u`.`FirstName`, `u`.`IsActive`, `u`.`LastName`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UpdatedAt`, `u`.`Username`, `d`.`Id`, `d`.`CreatedAt`, `d`.`Description`, `d`.`ManagerId`, `d`.`Name`, `d`.`UpdatedAt`
+FROM `Users` AS `u`
+LEFT JOIN `Departments` AS `d` ON `u`.`DepartmentId` = `d`.`Id`
+WHERE (`u`.`Username` = @__request_Username_0) AND `u`.`IsActive`
+LIMIT 1
+2025-10-28 17:20:11.126 +01:00 [INF] Executing OkObjectResult, writing value of type 'BadgeSystem.API.Models.DTOs.LoginResponseDto'.
+2025-10-28 17:20:11.139 +01:00 [INF] Executed action BadgeSystem.API.Controllers.AuthController.Login (BadgeSystem.API) in 555.466ms
+2025-10-28 17:20:11.140 +01:00 [INF] Executed endpoint 'BadgeSystem.API.Controllers.AuthController.Login (BadgeSystem.API)'
+2025-10-28 17:20:11.142 +01:00 [INF] HTTP POST /api/auth/login responded 200 in 743.9440 ms
+2025-10-28 17:20:11.147 +01:00 [INF] Request finished HTTP/1.1 POST http://localhost:5000/api/auth/login - 200 null application/json; charset=utf-8 751.18ms
+2025-10-28 17:20:11.243 +01:00 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5000/api/statistics/dashboard - null null
+2025-10-28 17:20:11.249 +01:00 [INF] CORS policy execution successful.
+2025-10-28 17:20:11.250 +01:00 [INF] HTTP OPTIONS /api/statistics/dashboard responded 204 in 1.6385 ms
+2025-10-28 17:20:11.253 +01:00 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5000/api/statistics/dashboard - 204 null null 8.7644ms
+2025-10-28 17:20:11.254 +01:00 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5000/api/statistics/present - null null
+2025-10-28 17:20:11.254 +01:00 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5000/api/statistics/present - null null
+2025-10-28 17:20:11.254 +01:00 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5000/api/timeentries - null null
+2025-10-28 17:20:11.255 +01:00 [INF] CORS policy execution successful.
+2025-10-28 17:20:11.255 +01:00 [INF] HTTP OPTIONS /api/timeentries responded 204 in 0.1651 ms
+2025-10-28 17:20:11.255 +01:00 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5000/api/timeentries - 204 null null 0.8032ms
+2025-10-28 17:20:11.255 +01:00 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5000/api/statistics/dashboard - null null
+2025-10-28 17:20:11.255 +01:00 [INF] CORS policy execution successful.
+2025-10-28 17:20:11.256 +01:00 [INF] HTTP OPTIONS /api/statistics/dashboard responded 204 in 0.3654 ms
+2025-10-28 17:20:11.255 +01:00 [INF] CORS policy execution successful.
+2025-10-28 17:20:11.256 +01:00 [INF] CORS policy execution successful.
+2025-10-28 17:20:11.256 +01:00 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5000/api/statistics/dashboard - 204 null null 0.8672ms
+2025-10-28 17:20:11.259 +01:00 [INF] HTTP OPTIONS /api/statistics/present responded 204 in 3.7690 ms
+2025-10-28 17:20:11.259 +01:00 [INF] HTTP OPTIONS /api/statistics/present responded 204 in 3.7801 ms
+2025-10-28 17:20:11.260 +01:00 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5000/api/statistics/present - 204 null null 5.5427ms
+2025-10-28 17:20:11.260 +01:00 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5000/api/statistics/present - 204 null null 5.3845ms
+2025-10-28 17:20:11.260 +01:00 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5000/api/timeentries - null null
+2025-10-28 17:20:11.261 +01:00 [INF] CORS policy execution successful.
+2025-10-28 17:20:11.261 +01:00 [INF] HTTP OPTIONS /api/timeentries responded 204 in 0.2310 ms
+2025-10-28 17:20:11.261 +01:00 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5000/api/timeentries - 204 null null 0.9031ms
+2025-10-28 17:20:11.264 +01:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/api/timeentries - null null
+2025-10-28 17:20:11.264 +01:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/api/statistics/present - null null
+2025-10-28 17:20:11.264 +01:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/api/statistics/dashboard - null null
+2025-10-28 17:20:11.269 +01:00 [INF] CORS policy execution successful.
+2025-10-28 17:20:11.269 +01:00 [INF] CORS policy execution successful.
+2025-10-28 17:20:11.269 +01:00 [INF] CORS policy execution successful.
+2025-10-28 17:20:11.426 +01:00 [INF] Executed DbCommand (3ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT `u`.`Id`, `u`.`BadgeCode`, `u`.`CreatedAt`, `u`.`CurrentWorkScheduleId`, `u`.`DefaultSiteId`, `u`.`DepartmentId`, `u`.`Email`, `u`.`FirstName`, `u`.`IsActive`, `u`.`LastName`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UpdatedAt`, `u`.`Username`
+FROM `Users` AS `u`
+WHERE `u`.`Id` = @__p_0
+LIMIT 1
+2025-10-28 17:20:11.428 +01:00 [INF] Executing endpoint 'BadgeSystem.API.Controllers.StatisticsController.GetDashboardStats (BadgeSystem.API)'
+2025-10-28 17:20:11.431 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT `u`.`Id`, `u`.`BadgeCode`, `u`.`CreatedAt`, `u`.`CurrentWorkScheduleId`, `u`.`DefaultSiteId`, `u`.`DepartmentId`, `u`.`Email`, `u`.`FirstName`, `u`.`IsActive`, `u`.`LastName`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UpdatedAt`, `u`.`Username`
+FROM `Users` AS `u`
+WHERE `u`.`Id` = @__p_0
+LIMIT 1
+2025-10-28 17:20:11.431 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT `u`.`Id`, `u`.`BadgeCode`, `u`.`CreatedAt`, `u`.`CurrentWorkScheduleId`, `u`.`DefaultSiteId`, `u`.`DepartmentId`, `u`.`Email`, `u`.`FirstName`, `u`.`IsActive`, `u`.`LastName`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UpdatedAt`, `u`.`Username`
+FROM `Users` AS `u`
+WHERE `u`.`Id` = @__p_0
+LIMIT 1
+2025-10-28 17:20:11.431 +01:00 [INF] Executing endpoint 'BadgeSystem.API.Controllers.TimeEntriesController.GetAllTimeEntries (BadgeSystem.API)'
+2025-10-28 17:20:11.431 +01:00 [INF] Executing endpoint 'BadgeSystem.API.Controllers.StatisticsController.GetPresentEmployees (BadgeSystem.API)'
+2025-10-28 17:20:11.432 +01:00 [INF] Route matched with {action = "GetDashboardStats", controller = "Statistics"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetDashboardStats() on controller BadgeSystem.API.Controllers.StatisticsController (BadgeSystem.API).
+2025-10-28 17:20:11.435 +01:00 [INF] Route matched with {action = "GetAllTimeEntries", controller = "TimeEntries"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAllTimeEntries(System.Nullable`1[System.DateTime], System.Nullable`1[System.DateTime]) on controller BadgeSystem.API.Controllers.TimeEntriesController (BadgeSystem.API).
+2025-10-28 17:20:11.435 +01:00 [INF] Route matched with {action = "GetPresentEmployees", controller = "Statistics"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetPresentEmployees(System.Nullable`1[System.Int32]) on controller BadgeSystem.API.Controllers.StatisticsController (BadgeSystem.API).
+2025-10-28 17:20:11.461 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM `Users` AS `u`
+WHERE `u`.`IsActive` AND (`u`.`Role` = 'Employee')
+2025-10-28 17:20:11.463 +01:00 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT `t`.`Id`, `t`.`BadgeCode`, `t`.`BadgeType`, `t`.`CreatedAt`, `t`.`DeviceInfo`, `t`.`EntryType`, `t`.`Latitude`, `t`.`Longitude`, `t`.`Timestamp`, `t`.`UserId`, `u`.`Id`, `u`.`BadgeCode`, `u`.`CreatedAt`, `u`.`CurrentWorkScheduleId`, `u`.`DefaultSiteId`, `u`.`DepartmentId`, `u`.`Email`, `u`.`FirstName`, `u`.`IsActive`, `u`.`LastName`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UpdatedAt`, `u`.`Username`
+FROM `TimeEntries` AS `t`
+INNER JOIN `Users` AS `u` ON `t`.`UserId` = `u`.`Id`
+ORDER BY `t`.`Timestamp` DESC
+2025-10-28 17:20:11.465 +01:00 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[BadgeSystem.API.Models.DTOs.TimeEntryDto, BadgeSystem.API, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-10-28 17:20:11.472 +01:00 [INF] Executed action BadgeSystem.API.Controllers.TimeEntriesController.GetAllTimeEntries (BadgeSystem.API) in 36.2634ms
+2025-10-28 17:20:11.472 +01:00 [INF] Executed endpoint 'BadgeSystem.API.Controllers.TimeEntriesController.GetAllTimeEntries (BadgeSystem.API)'
+2025-10-28 17:20:11.472 +01:00 [INF] HTTP GET /api/timeentries responded 200 in 203.2491 ms
+2025-10-28 17:20:11.473 +01:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/api/timeentries - 200 null application/json; charset=utf-8 209.1032ms
+2025-10-28 17:20:11.476 +01:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/api/timeentries - null null
+2025-10-28 17:20:11.476 +01:00 [INF] CORS policy execution successful.
+2025-10-28 17:20:11.478 +01:00 [INF] Executed DbCommand (5ms) [Parameters=[@__today_0='?' (DbType = DateTime)], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM `WorkSessions` AS `w`
+WHERE (`w`.`Date` = @__today_0) AND `w`.`ExitTime` IS NULL
+2025-10-28 17:20:11.478 +01:00 [INF] Executed DbCommand (5ms) [Parameters=[@__today_0='?' (DbType = DateTime)], CommandType='"Text"', CommandTimeout='30']
+SELECT `w`.`Id`, `w`.`CreatedAt`, `w`.`Date`, `w`.`Duration`, `w`.`EntryTime`, `w`.`ExitTime`, `w`.`UserId`, `u`.`Id`, `u`.`BadgeCode`, `u`.`CreatedAt`, `u`.`CurrentWorkScheduleId`, `u`.`DefaultSiteId`, `u`.`DepartmentId`, `u`.`Email`, `u`.`FirstName`, `u`.`IsActive`, `u`.`LastName`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UpdatedAt`, `u`.`Username`, `d`.`Id`, `d`.`CreatedAt`, `d`.`Description`, `d`.`ManagerId`, `d`.`Name`, `d`.`UpdatedAt`
+FROM `WorkSessions` AS `w`
+INNER JOIN `Users` AS `u` ON `w`.`UserId` = `u`.`Id`
+LEFT JOIN `Departments` AS `d` ON `u`.`DepartmentId` = `d`.`Id`
+WHERE (`w`.`Date` = @__today_0) AND `w`.`ExitTime` IS NULL
+2025-10-28 17:20:11.480 +01:00 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[BadgeSystem.API.Services.UserPresenceStatus, BadgeSystem.API, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-10-28 17:20:11.485 +01:00 [INF] Executed action BadgeSystem.API.Controllers.StatisticsController.GetPresentEmployees (BadgeSystem.API) in 49.1913ms
+2025-10-28 17:20:11.485 +01:00 [INF] Executed endpoint 'BadgeSystem.API.Controllers.StatisticsController.GetPresentEmployees (BadgeSystem.API)'
+2025-10-28 17:20:11.485 +01:00 [INF] HTTP GET /api/statistics/present responded 200 in 216.1942 ms
+2025-10-28 17:20:11.486 +01:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/api/statistics/present - 200 null application/json; charset=utf-8 221.6094ms
+2025-10-28 17:20:11.487 +01:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/api/statistics/present - null null
+2025-10-28 17:20:11.487 +01:00 [INF] CORS policy execution successful.
+2025-10-28 17:20:11.489 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT `u`.`Id`, `u`.`BadgeCode`, `u`.`CreatedAt`, `u`.`CurrentWorkScheduleId`, `u`.`DefaultSiteId`, `u`.`DepartmentId`, `u`.`Email`, `u`.`FirstName`, `u`.`IsActive`, `u`.`LastName`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UpdatedAt`, `u`.`Username`
+FROM `Users` AS `u`
+WHERE `u`.`Id` = @__p_0
+LIMIT 1
+2025-10-28 17:20:11.491 +01:00 [INF] Executing endpoint 'BadgeSystem.API.Controllers.TimeEntriesController.GetAllTimeEntries (BadgeSystem.API)'
+2025-10-28 17:20:11.492 +01:00 [INF] Route matched with {action = "GetAllTimeEntries", controller = "TimeEntries"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAllTimeEntries(System.Nullable`1[System.DateTime], System.Nullable`1[System.DateTime]) on controller BadgeSystem.API.Controllers.TimeEntriesController (BadgeSystem.API).
+2025-10-28 17:20:11.496 +01:00 [INF] Executed DbCommand (2ms) [Parameters=[@__today_0='?' (DbType = DateTime)], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM `TimeEntries` AS `t`
+WHERE CONVERT(`t`.`Timestamp`, date) = @__today_0
+2025-10-28 17:20:11.497 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT `t`.`Id`, `t`.`BadgeCode`, `t`.`BadgeType`, `t`.`CreatedAt`, `t`.`DeviceInfo`, `t`.`EntryType`, `t`.`Latitude`, `t`.`Longitude`, `t`.`Timestamp`, `t`.`UserId`, `u`.`Id`, `u`.`BadgeCode`, `u`.`CreatedAt`, `u`.`CurrentWorkScheduleId`, `u`.`DefaultSiteId`, `u`.`DepartmentId`, `u`.`Email`, `u`.`FirstName`, `u`.`IsActive`, `u`.`LastName`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UpdatedAt`, `u`.`Username`
+FROM `TimeEntries` AS `t`
+INNER JOIN `Users` AS `u` ON `t`.`UserId` = `u`.`Id`
+ORDER BY `t`.`Timestamp` DESC
+2025-10-28 17:20:11.497 +01:00 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[BadgeSystem.API.Models.DTOs.TimeEntryDto, BadgeSystem.API, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-10-28 17:20:11.498 +01:00 [INF] Executed action BadgeSystem.API.Controllers.TimeEntriesController.GetAllTimeEntries (BadgeSystem.API) in 5.1798ms
+2025-10-28 17:20:11.498 +01:00 [INF] Executed endpoint 'BadgeSystem.API.Controllers.TimeEntriesController.GetAllTimeEntries (BadgeSystem.API)'
+2025-10-28 17:20:11.498 +01:00 [INF] HTTP GET /api/timeentries responded 200 in 22.0482 ms
+2025-10-28 17:20:11.498 +01:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/api/timeentries - 200 null application/json; charset=utf-8 22.6195ms
+2025-10-28 17:20:11.499 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT `u`.`Id`, `u`.`BadgeCode`, `u`.`CreatedAt`, `u`.`CurrentWorkScheduleId`, `u`.`DefaultSiteId`, `u`.`DepartmentId`, `u`.`Email`, `u`.`FirstName`, `u`.`IsActive`, `u`.`LastName`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UpdatedAt`, `u`.`Username`
+FROM `Users` AS `u`
+WHERE `u`.`Id` = @__p_0
+LIMIT 1
+2025-10-28 17:20:11.500 +01:00 [INF] Executing endpoint 'BadgeSystem.API.Controllers.StatisticsController.GetPresentEmployees (BadgeSystem.API)'
+2025-10-28 17:20:11.500 +01:00 [INF] Route matched with {action = "GetPresentEmployees", controller = "Statistics"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetPresentEmployees(System.Nullable`1[System.Int32]) on controller BadgeSystem.API.Controllers.StatisticsController (BadgeSystem.API).
+2025-10-28 17:20:11.502 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM `Departments` AS `d`
+2025-10-28 17:20:11.503 +01:00 [INF] Executing OkObjectResult, writing value of type 'BadgeSystem.API.Services.DashboardStats'.
+2025-10-28 17:20:11.504 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[@__today_0='?' (DbType = DateTime)], CommandType='"Text"', CommandTimeout='30']
+SELECT `w`.`Id`, `w`.`CreatedAt`, `w`.`Date`, `w`.`Duration`, `w`.`EntryTime`, `w`.`ExitTime`, `w`.`UserId`, `u`.`Id`, `u`.`BadgeCode`, `u`.`CreatedAt`, `u`.`CurrentWorkScheduleId`, `u`.`DefaultSiteId`, `u`.`DepartmentId`, `u`.`Email`, `u`.`FirstName`, `u`.`IsActive`, `u`.`LastName`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UpdatedAt`, `u`.`Username`, `d`.`Id`, `d`.`CreatedAt`, `d`.`Description`, `d`.`ManagerId`, `d`.`Name`, `d`.`UpdatedAt`
+FROM `WorkSessions` AS `w`
+INNER JOIN `Users` AS `u` ON `w`.`UserId` = `u`.`Id`
+LEFT JOIN `Departments` AS `d` ON `u`.`DepartmentId` = `d`.`Id`
+WHERE (`w`.`Date` = @__today_0) AND `w`.`ExitTime` IS NULL
+2025-10-28 17:20:11.504 +01:00 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[BadgeSystem.API.Services.UserPresenceStatus, BadgeSystem.API, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-10-28 17:20:11.504 +01:00 [INF] Executed action BadgeSystem.API.Controllers.StatisticsController.GetPresentEmployees (BadgeSystem.API) in 4.211ms
+2025-10-28 17:20:11.504 +01:00 [INF] Executed endpoint 'BadgeSystem.API.Controllers.StatisticsController.GetPresentEmployees (BadgeSystem.API)'
+2025-10-28 17:20:11.504 +01:00 [INF] HTTP GET /api/statistics/present responded 200 in 17.4015 ms
+2025-10-28 17:20:11.505 +01:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/api/statistics/present - 200 null application/json; charset=utf-8 18.0391ms
+2025-10-28 17:20:11.505 +01:00 [INF] Executed action BadgeSystem.API.Controllers.StatisticsController.GetDashboardStats (BadgeSystem.API) in 72.4526ms
+2025-10-28 17:20:11.505 +01:00 [INF] Executed endpoint 'BadgeSystem.API.Controllers.StatisticsController.GetDashboardStats (BadgeSystem.API)'
+2025-10-28 17:20:11.505 +01:00 [INF] HTTP GET /api/statistics/dashboard responded 200 in 236.3167 ms
+2025-10-28 17:20:11.505 +01:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/api/statistics/dashboard - 200 null application/json; charset=utf-8 241.9061ms
+2025-10-28 17:20:11.508 +01:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/api/statistics/dashboard - null null
+2025-10-28 17:20:11.509 +01:00 [INF] CORS policy execution successful.
+2025-10-28 17:20:11.518 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT `u`.`Id`, `u`.`BadgeCode`, `u`.`CreatedAt`, `u`.`CurrentWorkScheduleId`, `u`.`DefaultSiteId`, `u`.`DepartmentId`, `u`.`Email`, `u`.`FirstName`, `u`.`IsActive`, `u`.`LastName`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UpdatedAt`, `u`.`Username`
+FROM `Users` AS `u`
+WHERE `u`.`Id` = @__p_0
+LIMIT 1
+2025-10-28 17:20:11.519 +01:00 [INF] Executing endpoint 'BadgeSystem.API.Controllers.StatisticsController.GetDashboardStats (BadgeSystem.API)'
+2025-10-28 17:20:11.519 +01:00 [INF] Route matched with {action = "GetDashboardStats", controller = "Statistics"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetDashboardStats() on controller BadgeSystem.API.Controllers.StatisticsController (BadgeSystem.API).
+2025-10-28 17:20:11.521 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM `Users` AS `u`
+WHERE `u`.`IsActive` AND (`u`.`Role` = 'Employee')
+2025-10-28 17:20:11.524 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[@__today_0='?' (DbType = DateTime)], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM `WorkSessions` AS `w`
+WHERE (`w`.`Date` = @__today_0) AND `w`.`ExitTime` IS NULL
+2025-10-28 17:20:11.528 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[@__today_0='?' (DbType = DateTime)], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM `TimeEntries` AS `t`
+WHERE CONVERT(`t`.`Timestamp`, date) = @__today_0
+2025-10-28 17:20:11.530 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM `Departments` AS `d`
+2025-10-28 17:20:11.530 +01:00 [INF] Executing OkObjectResult, writing value of type 'BadgeSystem.API.Services.DashboardStats'.
+2025-10-28 17:20:11.531 +01:00 [INF] Executed action BadgeSystem.API.Controllers.StatisticsController.GetDashboardStats (BadgeSystem.API) in 11.7064ms
+2025-10-28 17:20:11.531 +01:00 [INF] Executed endpoint 'BadgeSystem.API.Controllers.StatisticsController.GetDashboardStats (BadgeSystem.API)'
+2025-10-28 17:20:11.531 +01:00 [INF] HTTP GET /api/statistics/dashboard responded 200 in 21.7923 ms
+2025-10-28 17:20:11.531 +01:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/api/statistics/dashboard - 200 null application/json; charset=utf-8 23.4034ms
+2025-10-28 17:20:16.048 +01:00 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5000/api/users - null null
+2025-10-28 17:20:16.048 +01:00 [INF] CORS policy execution successful.
+2025-10-28 17:20:16.049 +01:00 [INF] HTTP OPTIONS /api/users responded 204 in 0.4033 ms
+2025-10-28 17:20:16.049 +01:00 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5000/api/users - 204 null null 1.3676ms
+2025-10-28 17:20:16.050 +01:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/api/users - null null
+2025-10-28 17:20:16.051 +01:00 [INF] CORS policy execution successful.
+2025-10-28 17:20:16.055 +01:00 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5000/api/departments - null null
+2025-10-28 17:20:16.055 +01:00 [INF] CORS policy execution successful.
+2025-10-28 17:20:16.056 +01:00 [INF] HTTP OPTIONS /api/departments responded 204 in 0.2728 ms
+2025-10-28 17:20:16.056 +01:00 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5000/api/departments - null null
+2025-10-28 17:20:16.056 +01:00 [INF] CORS policy execution successful.
+2025-10-28 17:20:16.056 +01:00 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5000/api/departments - 204 null null 1.2904ms
+2025-10-28 17:20:16.057 +01:00 [INF] HTTP OPTIONS /api/departments responded 204 in 0.1551 ms
+2025-10-28 17:20:16.057 +01:00 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5000/api/departments - 204 null null 0.9222ms
+2025-10-28 17:20:16.061 +01:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/api/departments - null null
+2025-10-28 17:20:16.063 +01:00 [INF] CORS policy execution successful.
+2025-10-28 17:20:16.070 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT `u`.`Id`, `u`.`BadgeCode`, `u`.`CreatedAt`, `u`.`CurrentWorkScheduleId`, `u`.`DefaultSiteId`, `u`.`DepartmentId`, `u`.`Email`, `u`.`FirstName`, `u`.`IsActive`, `u`.`LastName`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UpdatedAt`, `u`.`Username`
+FROM `Users` AS `u`
+WHERE `u`.`Id` = @__p_0
+LIMIT 1
+2025-10-28 17:20:16.070 +01:00 [INF] Executing endpoint 'BadgeSystem.API.Controllers.UsersController.GetAllUsers (BadgeSystem.API)'
+2025-10-28 17:20:16.075 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT `u`.`Id`, `u`.`BadgeCode`, `u`.`CreatedAt`, `u`.`CurrentWorkScheduleId`, `u`.`DefaultSiteId`, `u`.`DepartmentId`, `u`.`Email`, `u`.`FirstName`, `u`.`IsActive`, `u`.`LastName`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UpdatedAt`, `u`.`Username`
+FROM `Users` AS `u`
+WHERE `u`.`Id` = @__p_0
+LIMIT 1
+2025-10-28 17:20:16.075 +01:00 [INF] Route matched with {action = "GetAllUsers", controller = "Users"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAllUsers() on controller BadgeSystem.API.Controllers.UsersController (BadgeSystem.API).
+2025-10-28 17:20:16.075 +01:00 [INF] Executing endpoint 'BadgeSystem.API.Controllers.DepartmentsController.GetAllDepartments (BadgeSystem.API)'
+2025-10-28 17:20:16.080 +01:00 [INF] Route matched with {action = "GetAllDepartments", controller = "Departments"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAllDepartments() on controller BadgeSystem.API.Controllers.DepartmentsController (BadgeSystem.API).
+2025-10-28 17:20:16.093 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT `u`.`Id`, `u`.`BadgeCode`, `u`.`CreatedAt`, `u`.`CurrentWorkScheduleId`, `u`.`DefaultSiteId`, `u`.`DepartmentId`, `u`.`Email`, `u`.`FirstName`, `u`.`IsActive`, `u`.`LastName`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UpdatedAt`, `u`.`Username`, `d`.`Id`, `d`.`CreatedAt`, `d`.`Description`, `d`.`ManagerId`, `d`.`Name`, `d`.`UpdatedAt`
+FROM `Users` AS `u`
+LEFT JOIN `Departments` AS `d` ON `u`.`DepartmentId` = `d`.`Id`
+WHERE `u`.`IsActive`
+2025-10-28 17:20:16.118 +01:00 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT `d`.`Id`, `d`.`CreatedAt`, `d`.`Description`, `d`.`ManagerId`, `d`.`Name`, `d`.`UpdatedAt`, `u`.`Id`, `u`.`BadgeCode`, `u`.`CreatedAt`, `u`.`CurrentWorkScheduleId`, `u`.`DefaultSiteId`, `u`.`DepartmentId`, `u`.`Email`, `u`.`FirstName`, `u`.`IsActive`, `u`.`LastName`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UpdatedAt`, `u`.`Username`, `u0`.`Id`, `u0`.`BadgeCode`, `u0`.`CreatedAt`, `u0`.`CurrentWorkScheduleId`, `u0`.`DefaultSiteId`, `u0`.`DepartmentId`, `u0`.`Email`, `u0`.`FirstName`, `u0`.`IsActive`, `u0`.`LastName`, `u0`.`PasswordHash`, `u0`.`Role`, `u0`.`UpdatedAt`, `u0`.`Username`
+FROM `Departments` AS `d`
+LEFT JOIN `Users` AS `u` ON `d`.`ManagerId` = `u`.`Id`
+LEFT JOIN `Users` AS `u0` ON `d`.`Id` = `u0`.`DepartmentId`
+ORDER BY `d`.`Id`, `u`.`Id`
+2025-10-28 17:20:16.119 +01:00 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[BadgeSystem.API.Models.DTOs.UserDto, BadgeSystem.API, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-10-28 17:20:16.120 +01:00 [INF] Executed action BadgeSystem.API.Controllers.UsersController.GetAllUsers (BadgeSystem.API) in 44.917ms
+2025-10-28 17:20:16.120 +01:00 [INF] Executed endpoint 'BadgeSystem.API.Controllers.UsersController.GetAllUsers (BadgeSystem.API)'
+2025-10-28 17:20:16.120 +01:00 [INF] HTTP GET /api/users responded 200 in 69.4725 ms
+2025-10-28 17:20:16.120 +01:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/api/users - 200 null application/json; charset=utf-8 70.008ms
+2025-10-28 17:20:16.122 +01:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/api/users - null null
+2025-10-28 17:20:16.122 +01:00 [INF] CORS policy execution successful.
+2025-10-28 17:20:16.124 +01:00 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[BadgeSystem.API.Models.DTOs.DepartmentDto, BadgeSystem.API, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-10-28 17:20:16.126 +01:00 [INF] Executed action BadgeSystem.API.Controllers.DepartmentsController.GetAllDepartments (BadgeSystem.API) in 45.5785ms
+2025-10-28 17:20:16.126 +01:00 [INF] Executed endpoint 'BadgeSystem.API.Controllers.DepartmentsController.GetAllDepartments (BadgeSystem.API)'
+2025-10-28 17:20:16.126 +01:00 [INF] HTTP GET /api/departments responded 200 in 63.7466 ms
+2025-10-28 17:20:16.127 +01:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/api/departments - 200 null application/json; charset=utf-8 65.5809ms
+2025-10-28 17:20:16.130 +01:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/api/departments - null null
+2025-10-28 17:20:16.130 +01:00 [INF] CORS policy execution successful.
+2025-10-28 17:20:16.133 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT `u`.`Id`, `u`.`BadgeCode`, `u`.`CreatedAt`, `u`.`CurrentWorkScheduleId`, `u`.`DefaultSiteId`, `u`.`DepartmentId`, `u`.`Email`, `u`.`FirstName`, `u`.`IsActive`, `u`.`LastName`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UpdatedAt`, `u`.`Username`
+FROM `Users` AS `u`
+WHERE `u`.`Id` = @__p_0
+LIMIT 1
+2025-10-28 17:20:16.134 +01:00 [INF] Executing endpoint 'BadgeSystem.API.Controllers.UsersController.GetAllUsers (BadgeSystem.API)'
+2025-10-28 17:20:16.134 +01:00 [INF] Route matched with {action = "GetAllUsers", controller = "Users"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAllUsers() on controller BadgeSystem.API.Controllers.UsersController (BadgeSystem.API).
+2025-10-28 17:20:16.136 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT `u`.`Id`, `u`.`BadgeCode`, `u`.`CreatedAt`, `u`.`CurrentWorkScheduleId`, `u`.`DefaultSiteId`, `u`.`DepartmentId`, `u`.`Email`, `u`.`FirstName`, `u`.`IsActive`, `u`.`LastName`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UpdatedAt`, `u`.`Username`, `d`.`Id`, `d`.`CreatedAt`, `d`.`Description`, `d`.`ManagerId`, `d`.`Name`, `d`.`UpdatedAt`
+FROM `Users` AS `u`
+LEFT JOIN `Departments` AS `d` ON `u`.`DepartmentId` = `d`.`Id`
+WHERE `u`.`IsActive`
+2025-10-28 17:20:16.137 +01:00 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[BadgeSystem.API.Models.DTOs.UserDto, BadgeSystem.API, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-10-28 17:20:16.138 +01:00 [INF] Executed action BadgeSystem.API.Controllers.UsersController.GetAllUsers (BadgeSystem.API) in 3.8807ms
+2025-10-28 17:20:16.138 +01:00 [INF] Executed endpoint 'BadgeSystem.API.Controllers.UsersController.GetAllUsers (BadgeSystem.API)'
+2025-10-28 17:20:16.138 +01:00 [INF] HTTP GET /api/users responded 200 in 16.1174 ms
+2025-10-28 17:20:16.138 +01:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/api/users - 200 null application/json; charset=utf-8 16.5357ms
+2025-10-28 17:20:16.139 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT `u`.`Id`, `u`.`BadgeCode`, `u`.`CreatedAt`, `u`.`CurrentWorkScheduleId`, `u`.`DefaultSiteId`, `u`.`DepartmentId`, `u`.`Email`, `u`.`FirstName`, `u`.`IsActive`, `u`.`LastName`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UpdatedAt`, `u`.`Username`
+FROM `Users` AS `u`
+WHERE `u`.`Id` = @__p_0
+LIMIT 1
+2025-10-28 17:20:16.140 +01:00 [INF] Executing endpoint 'BadgeSystem.API.Controllers.DepartmentsController.GetAllDepartments (BadgeSystem.API)'
+2025-10-28 17:20:16.140 +01:00 [INF] Route matched with {action = "GetAllDepartments", controller = "Departments"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAllDepartments() on controller BadgeSystem.API.Controllers.DepartmentsController (BadgeSystem.API).
+2025-10-28 17:20:16.143 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT `d`.`Id`, `d`.`CreatedAt`, `d`.`Description`, `d`.`ManagerId`, `d`.`Name`, `d`.`UpdatedAt`, `u`.`Id`, `u`.`BadgeCode`, `u`.`CreatedAt`, `u`.`CurrentWorkScheduleId`, `u`.`DefaultSiteId`, `u`.`DepartmentId`, `u`.`Email`, `u`.`FirstName`, `u`.`IsActive`, `u`.`LastName`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UpdatedAt`, `u`.`Username`, `u0`.`Id`, `u0`.`BadgeCode`, `u0`.`CreatedAt`, `u0`.`CurrentWorkScheduleId`, `u0`.`DefaultSiteId`, `u0`.`DepartmentId`, `u0`.`Email`, `u0`.`FirstName`, `u0`.`IsActive`, `u0`.`LastName`, `u0`.`PasswordHash`, `u0`.`Role`, `u0`.`UpdatedAt`, `u0`.`Username`
+FROM `Departments` AS `d`
+LEFT JOIN `Users` AS `u` ON `d`.`ManagerId` = `u`.`Id`
+LEFT JOIN `Users` AS `u0` ON `d`.`Id` = `u0`.`DepartmentId`
+ORDER BY `d`.`Id`, `u`.`Id`
+2025-10-28 17:20:16.144 +01:00 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[BadgeSystem.API.Models.DTOs.DepartmentDto, BadgeSystem.API, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-10-28 17:20:16.146 +01:00 [INF] Executed action BadgeSystem.API.Controllers.DepartmentsController.GetAllDepartments (BadgeSystem.API) in 5.6479ms
+2025-10-28 17:20:16.146 +01:00 [INF] Executed endpoint 'BadgeSystem.API.Controllers.DepartmentsController.GetAllDepartments (BadgeSystem.API)'
+2025-10-28 17:20:16.146 +01:00 [INF] HTTP GET /api/departments responded 200 in 15.9356 ms
+2025-10-28 17:20:16.146 +01:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/api/departments - 200 null application/json; charset=utf-8 16.4201ms
+2025-10-28 17:20:18.299 +01:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/api/departments - null null
+2025-10-28 17:20:18.300 +01:00 [INF] CORS policy execution successful.
+2025-10-28 17:20:18.301 +01:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/api/users - null null
+2025-10-28 17:20:18.301 +01:00 [INF] CORS policy execution successful.
+2025-10-28 17:20:18.314 +01:00 [INF] Executed DbCommand (3ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT `u`.`Id`, `u`.`BadgeCode`, `u`.`CreatedAt`, `u`.`CurrentWorkScheduleId`, `u`.`DefaultSiteId`, `u`.`DepartmentId`, `u`.`Email`, `u`.`FirstName`, `u`.`IsActive`, `u`.`LastName`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UpdatedAt`, `u`.`Username`
+FROM `Users` AS `u`
+WHERE `u`.`Id` = @__p_0
+LIMIT 1
+2025-10-28 17:20:18.314 +01:00 [INF] Executed DbCommand (2ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT `u`.`Id`, `u`.`BadgeCode`, `u`.`CreatedAt`, `u`.`CurrentWorkScheduleId`, `u`.`DefaultSiteId`, `u`.`DepartmentId`, `u`.`Email`, `u`.`FirstName`, `u`.`IsActive`, `u`.`LastName`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UpdatedAt`, `u`.`Username`
+FROM `Users` AS `u`
+WHERE `u`.`Id` = @__p_0
+LIMIT 1
+2025-10-28 17:20:18.315 +01:00 [INF] Executing endpoint 'BadgeSystem.API.Controllers.DepartmentsController.GetAllDepartments (BadgeSystem.API)'
+2025-10-28 17:20:18.315 +01:00 [INF] Executing endpoint 'BadgeSystem.API.Controllers.UsersController.GetAllUsers (BadgeSystem.API)'
+2025-10-28 17:20:18.315 +01:00 [INF] Route matched with {action = "GetAllUsers", controller = "Users"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAllUsers() on controller BadgeSystem.API.Controllers.UsersController (BadgeSystem.API).
+2025-10-28 17:20:18.315 +01:00 [INF] Route matched with {action = "GetAllDepartments", controller = "Departments"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAllDepartments() on controller BadgeSystem.API.Controllers.DepartmentsController (BadgeSystem.API).
+2025-10-28 17:20:18.318 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT `d`.`Id`, `d`.`CreatedAt`, `d`.`Description`, `d`.`ManagerId`, `d`.`Name`, `d`.`UpdatedAt`, `u`.`Id`, `u`.`BadgeCode`, `u`.`CreatedAt`, `u`.`CurrentWorkScheduleId`, `u`.`DefaultSiteId`, `u`.`DepartmentId`, `u`.`Email`, `u`.`FirstName`, `u`.`IsActive`, `u`.`LastName`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UpdatedAt`, `u`.`Username`, `u0`.`Id`, `u0`.`BadgeCode`, `u0`.`CreatedAt`, `u0`.`CurrentWorkScheduleId`, `u0`.`DefaultSiteId`, `u0`.`DepartmentId`, `u0`.`Email`, `u0`.`FirstName`, `u0`.`IsActive`, `u0`.`LastName`, `u0`.`PasswordHash`, `u0`.`Role`, `u0`.`UpdatedAt`, `u0`.`Username`
+FROM `Departments` AS `d`
+LEFT JOIN `Users` AS `u` ON `d`.`ManagerId` = `u`.`Id`
+LEFT JOIN `Users` AS `u0` ON `d`.`Id` = `u0`.`DepartmentId`
+ORDER BY `d`.`Id`, `u`.`Id`
+2025-10-28 17:20:18.318 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT `u`.`Id`, `u`.`BadgeCode`, `u`.`CreatedAt`, `u`.`CurrentWorkScheduleId`, `u`.`DefaultSiteId`, `u`.`DepartmentId`, `u`.`Email`, `u`.`FirstName`, `u`.`IsActive`, `u`.`LastName`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UpdatedAt`, `u`.`Username`, `d`.`Id`, `d`.`CreatedAt`, `d`.`Description`, `d`.`ManagerId`, `d`.`Name`, `d`.`UpdatedAt`
+FROM `Users` AS `u`
+LEFT JOIN `Departments` AS `d` ON `u`.`DepartmentId` = `d`.`Id`
+WHERE `u`.`IsActive`
+2025-10-28 17:20:18.319 +01:00 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[BadgeSystem.API.Models.DTOs.DepartmentDto, BadgeSystem.API, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-10-28 17:20:18.319 +01:00 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[BadgeSystem.API.Models.DTOs.UserDto, BadgeSystem.API, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-10-28 17:20:18.320 +01:00 [INF] Executed action BadgeSystem.API.Controllers.UsersController.GetAllUsers (BadgeSystem.API) in 4.8391ms
+2025-10-28 17:20:18.320 +01:00 [INF] Executed action BadgeSystem.API.Controllers.DepartmentsController.GetAllDepartments (BadgeSystem.API) in 4.8181ms
+2025-10-28 17:20:18.320 +01:00 [INF] Executed endpoint 'BadgeSystem.API.Controllers.UsersController.GetAllUsers (BadgeSystem.API)'
+2025-10-28 17:20:18.320 +01:00 [INF] Executed endpoint 'BadgeSystem.API.Controllers.DepartmentsController.GetAllDepartments (BadgeSystem.API)'
+2025-10-28 17:20:18.320 +01:00 [INF] HTTP GET /api/departments responded 200 in 20.2805 ms
+2025-10-28 17:20:18.320 +01:00 [INF] HTTP GET /api/users responded 200 in 18.9477 ms
+2025-10-28 17:20:18.320 +01:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/api/users - 200 null application/json; charset=utf-8 19.4541ms
+2025-10-28 17:20:18.320 +01:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/api/departments - 200 null application/json; charset=utf-8 21.2947ms
+2025-10-28 17:20:18.322 +01:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/api/departments - null null
+2025-10-28 17:20:18.322 +01:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/api/users - null null
+2025-10-28 17:20:18.322 +01:00 [INF] CORS policy execution successful.
+2025-10-28 17:20:18.322 +01:00 [INF] CORS policy execution successful.
+2025-10-28 17:20:18.332 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT `u`.`Id`, `u`.`BadgeCode`, `u`.`CreatedAt`, `u`.`CurrentWorkScheduleId`, `u`.`DefaultSiteId`, `u`.`DepartmentId`, `u`.`Email`, `u`.`FirstName`, `u`.`IsActive`, `u`.`LastName`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UpdatedAt`, `u`.`Username`
+FROM `Users` AS `u`
+WHERE `u`.`Id` = @__p_0
+LIMIT 1
+2025-10-28 17:20:18.332 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT `u`.`Id`, `u`.`BadgeCode`, `u`.`CreatedAt`, `u`.`CurrentWorkScheduleId`, `u`.`DefaultSiteId`, `u`.`DepartmentId`, `u`.`Email`, `u`.`FirstName`, `u`.`IsActive`, `u`.`LastName`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UpdatedAt`, `u`.`Username`
+FROM `Users` AS `u`
+WHERE `u`.`Id` = @__p_0
+LIMIT 1
+2025-10-28 17:20:18.332 +01:00 [INF] Executing endpoint 'BadgeSystem.API.Controllers.UsersController.GetAllUsers (BadgeSystem.API)'
+2025-10-28 17:20:18.332 +01:00 [INF] Executing endpoint 'BadgeSystem.API.Controllers.DepartmentsController.GetAllDepartments (BadgeSystem.API)'
+2025-10-28 17:20:18.332 +01:00 [INF] Route matched with {action = "GetAllUsers", controller = "Users"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAllUsers() on controller BadgeSystem.API.Controllers.UsersController (BadgeSystem.API).
+2025-10-28 17:20:18.332 +01:00 [INF] Route matched with {action = "GetAllDepartments", controller = "Departments"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAllDepartments() on controller BadgeSystem.API.Controllers.DepartmentsController (BadgeSystem.API).
+2025-10-28 17:20:18.335 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT `d`.`Id`, `d`.`CreatedAt`, `d`.`Description`, `d`.`ManagerId`, `d`.`Name`, `d`.`UpdatedAt`, `u`.`Id`, `u`.`BadgeCode`, `u`.`CreatedAt`, `u`.`CurrentWorkScheduleId`, `u`.`DefaultSiteId`, `u`.`DepartmentId`, `u`.`Email`, `u`.`FirstName`, `u`.`IsActive`, `u`.`LastName`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UpdatedAt`, `u`.`Username`, `u0`.`Id`, `u0`.`BadgeCode`, `u0`.`CreatedAt`, `u0`.`CurrentWorkScheduleId`, `u0`.`DefaultSiteId`, `u0`.`DepartmentId`, `u0`.`Email`, `u0`.`FirstName`, `u0`.`IsActive`, `u0`.`LastName`, `u0`.`PasswordHash`, `u0`.`Role`, `u0`.`UpdatedAt`, `u0`.`Username`
+FROM `Departments` AS `d`
+LEFT JOIN `Users` AS `u` ON `d`.`ManagerId` = `u`.`Id`
+LEFT JOIN `Users` AS `u0` ON `d`.`Id` = `u0`.`DepartmentId`
+ORDER BY `d`.`Id`, `u`.`Id`
+2025-10-28 17:20:18.335 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT `u`.`Id`, `u`.`BadgeCode`, `u`.`CreatedAt`, `u`.`CurrentWorkScheduleId`, `u`.`DefaultSiteId`, `u`.`DepartmentId`, `u`.`Email`, `u`.`FirstName`, `u`.`IsActive`, `u`.`LastName`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UpdatedAt`, `u`.`Username`, `d`.`Id`, `d`.`CreatedAt`, `d`.`Description`, `d`.`ManagerId`, `d`.`Name`, `d`.`UpdatedAt`
+FROM `Users` AS `u`
+LEFT JOIN `Departments` AS `d` ON `u`.`DepartmentId` = `d`.`Id`
+WHERE `u`.`IsActive`
+2025-10-28 17:20:18.335 +01:00 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[BadgeSystem.API.Models.DTOs.DepartmentDto, BadgeSystem.API, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-10-28 17:20:18.335 +01:00 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[BadgeSystem.API.Models.DTOs.UserDto, BadgeSystem.API, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-10-28 17:20:18.335 +01:00 [INF] Executed action BadgeSystem.API.Controllers.DepartmentsController.GetAllDepartments (BadgeSystem.API) in 3.1ms
+2025-10-28 17:20:18.335 +01:00 [INF] Executed action BadgeSystem.API.Controllers.UsersController.GetAllUsers (BadgeSystem.API) in 3.1384ms
+2025-10-28 17:20:18.335 +01:00 [INF] Executed endpoint 'BadgeSystem.API.Controllers.DepartmentsController.GetAllDepartments (BadgeSystem.API)'
+2025-10-28 17:20:18.335 +01:00 [INF] Executed endpoint 'BadgeSystem.API.Controllers.UsersController.GetAllUsers (BadgeSystem.API)'
+2025-10-28 17:20:18.335 +01:00 [INF] HTTP GET /api/departments responded 200 in 13.0292 ms
+2025-10-28 17:20:18.335 +01:00 [INF] HTTP GET /api/users responded 200 in 13.0573 ms
+2025-10-28 17:20:18.336 +01:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/api/users - 200 null application/json; charset=utf-8 13.4805ms
+2025-10-28 17:20:18.336 +01:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/api/departments - 200 null application/json; charset=utf-8 13.4727ms
+2025-10-28 17:20:19.391 +01:00 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5000/api/timeentries - null null
+2025-10-28 17:20:19.391 +01:00 [INF] CORS policy execution successful.
+2025-10-28 17:20:19.392 +01:00 [INF] HTTP OPTIONS /api/timeentries responded 204 in 0.4555 ms
+2025-10-28 17:20:19.392 +01:00 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5000/api/timeentries - 204 null null 1.2399ms
+2025-10-28 17:20:19.394 +01:00 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5000/api/timeentries - null null
+2025-10-28 17:20:19.394 +01:00 [INF] CORS policy execution successful.
+2025-10-28 17:20:19.395 +01:00 [INF] HTTP OPTIONS /api/timeentries responded 204 in 0.1818 ms
+2025-10-28 17:20:19.395 +01:00 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5000/api/timeentries - 204 null null 1.2919ms
+2025-10-28 17:20:19.396 +01:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/api/timeentries - null null
+2025-10-28 17:20:19.397 +01:00 [INF] CORS policy execution successful.
+2025-10-28 17:20:19.409 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT `u`.`Id`, `u`.`BadgeCode`, `u`.`CreatedAt`, `u`.`CurrentWorkScheduleId`, `u`.`DefaultSiteId`, `u`.`DepartmentId`, `u`.`Email`, `u`.`FirstName`, `u`.`IsActive`, `u`.`LastName`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UpdatedAt`, `u`.`Username`
+FROM `Users` AS `u`
+WHERE `u`.`Id` = @__p_0
+LIMIT 1
+2025-10-28 17:20:19.410 +01:00 [INF] Executing endpoint 'BadgeSystem.API.Controllers.TimeEntriesController.GetAllTimeEntries (BadgeSystem.API)'
+2025-10-28 17:20:19.410 +01:00 [INF] Route matched with {action = "GetAllTimeEntries", controller = "TimeEntries"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAllTimeEntries(System.Nullable`1[System.DateTime], System.Nullable`1[System.DateTime]) on controller BadgeSystem.API.Controllers.TimeEntriesController (BadgeSystem.API).
+2025-10-28 17:20:19.416 +01:00 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT `t`.`Id`, `t`.`BadgeCode`, `t`.`BadgeType`, `t`.`CreatedAt`, `t`.`DeviceInfo`, `t`.`EntryType`, `t`.`Latitude`, `t`.`Longitude`, `t`.`Timestamp`, `t`.`UserId`, `u`.`Id`, `u`.`BadgeCode`, `u`.`CreatedAt`, `u`.`CurrentWorkScheduleId`, `u`.`DefaultSiteId`, `u`.`DepartmentId`, `u`.`Email`, `u`.`FirstName`, `u`.`IsActive`, `u`.`LastName`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UpdatedAt`, `u`.`Username`
+FROM `TimeEntries` AS `t`
+INNER JOIN `Users` AS `u` ON `t`.`UserId` = `u`.`Id`
+ORDER BY `t`.`Timestamp` DESC
+2025-10-28 17:20:19.417 +01:00 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[BadgeSystem.API.Models.DTOs.TimeEntryDto, BadgeSystem.API, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-10-28 17:20:19.417 +01:00 [INF] Executed action BadgeSystem.API.Controllers.TimeEntriesController.GetAllTimeEntries (BadgeSystem.API) in 7.2012ms
+2025-10-28 17:20:19.417 +01:00 [INF] Executed endpoint 'BadgeSystem.API.Controllers.TimeEntriesController.GetAllTimeEntries (BadgeSystem.API)'
+2025-10-28 17:20:19.418 +01:00 [INF] HTTP GET /api/timeentries responded 200 in 21.0590 ms
+2025-10-28 17:20:19.418 +01:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/api/timeentries - 200 null application/json; charset=utf-8 21.7572ms
+2025-10-28 17:20:19.420 +01:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/api/timeentries - null null
+2025-10-28 17:20:19.420 +01:00 [INF] CORS policy execution successful.
+2025-10-28 17:20:19.429 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT `u`.`Id`, `u`.`BadgeCode`, `u`.`CreatedAt`, `u`.`CurrentWorkScheduleId`, `u`.`DefaultSiteId`, `u`.`DepartmentId`, `u`.`Email`, `u`.`FirstName`, `u`.`IsActive`, `u`.`LastName`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UpdatedAt`, `u`.`Username`
+FROM `Users` AS `u`
+WHERE `u`.`Id` = @__p_0
+LIMIT 1
+2025-10-28 17:20:19.429 +01:00 [INF] Executing endpoint 'BadgeSystem.API.Controllers.TimeEntriesController.GetAllTimeEntries (BadgeSystem.API)'
+2025-10-28 17:20:19.430 +01:00 [INF] Route matched with {action = "GetAllTimeEntries", controller = "TimeEntries"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAllTimeEntries(System.Nullable`1[System.DateTime], System.Nullable`1[System.DateTime]) on controller BadgeSystem.API.Controllers.TimeEntriesController (BadgeSystem.API).
+2025-10-28 17:20:19.435 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT `t`.`Id`, `t`.`BadgeCode`, `t`.`BadgeType`, `t`.`CreatedAt`, `t`.`DeviceInfo`, `t`.`EntryType`, `t`.`Latitude`, `t`.`Longitude`, `t`.`Timestamp`, `t`.`UserId`, `u`.`Id`, `u`.`BadgeCode`, `u`.`CreatedAt`, `u`.`CurrentWorkScheduleId`, `u`.`DefaultSiteId`, `u`.`DepartmentId`, `u`.`Email`, `u`.`FirstName`, `u`.`IsActive`, `u`.`LastName`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UpdatedAt`, `u`.`Username`
+FROM `TimeEntries` AS `t`
+INNER JOIN `Users` AS `u` ON `t`.`UserId` = `u`.`Id`
+ORDER BY `t`.`Timestamp` DESC
+2025-10-28 17:20:19.436 +01:00 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[BadgeSystem.API.Models.DTOs.TimeEntryDto, BadgeSystem.API, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-10-28 17:20:19.436 +01:00 [INF] Executed action BadgeSystem.API.Controllers.TimeEntriesController.GetAllTimeEntries (BadgeSystem.API) in 5.8034ms
+2025-10-28 17:20:19.436 +01:00 [INF] Executed endpoint 'BadgeSystem.API.Controllers.TimeEntriesController.GetAllTimeEntries (BadgeSystem.API)'
+2025-10-28 17:20:19.436 +01:00 [INF] HTTP GET /api/timeentries responded 200 in 16.1082 ms
+2025-10-28 17:20:19.436 +01:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/api/timeentries - 200 null application/json; charset=utf-8 16.4776ms
+2025-10-28 17:20:23.865 +01:00 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5000/api/hr-settings - null null
+2025-10-28 17:20:23.866 +01:00 [INF] CORS policy execution successful.
+2025-10-28 17:20:23.867 +01:00 [INF] HTTP OPTIONS /api/hr-settings responded 204 in 0.3758 ms
+2025-10-28 17:20:23.866 +01:00 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5000/api/hr-settings - null null
+2025-10-28 17:20:23.868 +01:00 [INF] CORS policy execution successful.
+2025-10-28 17:20:23.869 +01:00 [INF] HTTP OPTIONS /api/hr-settings responded 204 in 0.8820 ms
+2025-10-28 17:20:23.869 +01:00 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5000/api/hr-settings - 204 null null 3.7384ms
+2025-10-28 17:20:23.869 +01:00 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5000/api/hr-settings - 204 null null 2.7322ms
+2025-10-28 17:20:23.872 +01:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/api/hr-settings - null null
+2025-10-28 17:20:23.872 +01:00 [INF] CORS policy execution successful.
+2025-10-28 17:20:23.885 +01:00 [INF] Executed DbCommand (2ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT `u`.`Id`, `u`.`BadgeCode`, `u`.`CreatedAt`, `u`.`CurrentWorkScheduleId`, `u`.`DefaultSiteId`, `u`.`DepartmentId`, `u`.`Email`, `u`.`FirstName`, `u`.`IsActive`, `u`.`LastName`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UpdatedAt`, `u`.`Username`
+FROM `Users` AS `u`
+WHERE `u`.`Id` = @__p_0
+LIMIT 1
+2025-10-28 17:20:23.886 +01:00 [INF] HTTP GET /api/hr-settings responded 404 in 13.5051 ms
+2025-10-28 17:20:23.886 +01:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/api/hr-settings - 404 0 null 14.5102ms
+2025-10-28 17:20:23.887 +01:00 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:5000/api/hr-settings, Response status code: 404
+2025-10-28 17:20:23.888 +01:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/api/hr-settings - null null
+2025-10-28 17:20:23.888 +01:00 [INF] CORS policy execution successful.
+2025-10-28 17:20:23.898 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT `u`.`Id`, `u`.`BadgeCode`, `u`.`CreatedAt`, `u`.`CurrentWorkScheduleId`, `u`.`DefaultSiteId`, `u`.`DepartmentId`, `u`.`Email`, `u`.`FirstName`, `u`.`IsActive`, `u`.`LastName`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UpdatedAt`, `u`.`Username`
+FROM `Users` AS `u`
+WHERE `u`.`Id` = @__p_0
+LIMIT 1
+2025-10-28 17:20:23.898 +01:00 [INF] HTTP GET /api/hr-settings responded 404 in 10.1281 ms
+2025-10-28 17:20:23.898 +01:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/api/hr-settings - 404 0 null 10.4554ms
+2025-10-28 17:20:23.898 +01:00 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:5000/api/hr-settings, Response status code: 404
+2025-10-28 17:20:25.828 +01:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/api/hr-settings - null null
+2025-10-28 17:20:25.829 +01:00 [INF] CORS policy execution successful.
+2025-10-28 17:20:25.841 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT `u`.`Id`, `u`.`BadgeCode`, `u`.`CreatedAt`, `u`.`CurrentWorkScheduleId`, `u`.`DefaultSiteId`, `u`.`DepartmentId`, `u`.`Email`, `u`.`FirstName`, `u`.`IsActive`, `u`.`LastName`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UpdatedAt`, `u`.`Username`
+FROM `Users` AS `u`
+WHERE `u`.`Id` = @__p_0
+LIMIT 1
+2025-10-28 17:20:25.841 +01:00 [INF] HTTP GET /api/hr-settings responded 404 in 12.2501 ms
+2025-10-28 17:20:25.841 +01:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/api/hr-settings - 404 0 null 13.1808ms
+2025-10-28 17:20:25.841 +01:00 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:5000/api/hr-settings, Response status code: 404
+2025-10-28 17:20:27.753 +01:00 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5000/api/statistics/dashboard - null null
+2025-10-28 17:20:27.753 +01:00 [INF] CORS policy execution successful.
+2025-10-28 17:20:27.759 +01:00 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5000/api/statistics/present - null null
+2025-10-28 17:20:27.760 +01:00 [INF] CORS policy execution successful.
+2025-10-28 17:20:27.760 +01:00 [INF] HTTP OPTIONS /api/statistics/dashboard responded 204 in 6.5191 ms
+2025-10-28 17:20:27.760 +01:00 [INF] HTTP OPTIONS /api/statistics/present responded 204 in 0.2380 ms
+2025-10-28 17:20:27.760 +01:00 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5000/api/statistics/present - 204 null null 1.4423ms
+2025-10-28 17:20:27.761 +01:00 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5000/api/statistics/dashboard - null null
+2025-10-28 17:20:27.761 +01:00 [INF] CORS policy execution successful.
+2025-10-28 17:20:27.761 +01:00 [INF] HTTP OPTIONS /api/statistics/dashboard responded 204 in 0.1828 ms
+2025-10-28 17:20:27.761 +01:00 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5000/api/statistics/present - null null
+2025-10-28 17:20:27.761 +01:00 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5000/api/statistics/dashboard - 204 null null 0.4473ms
+2025-10-28 17:20:27.761 +01:00 [INF] CORS policy execution successful.
+2025-10-28 17:20:27.762 +01:00 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5000/api/timeentries - null null
+2025-10-28 17:20:27.762 +01:00 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5000/api/timeentries - null null
+2025-10-28 17:20:27.762 +01:00 [INF] CORS policy execution successful.
+2025-10-28 17:20:27.762 +01:00 [INF] HTTP OPTIONS /api/statistics/present responded 204 in 0.2356 ms
+2025-10-28 17:20:27.762 +01:00 [INF] CORS policy execution successful.
+2025-10-28 17:20:27.762 +01:00 [INF] HTTP OPTIONS /api/timeentries responded 204 in 0.1016 ms
+2025-10-28 17:20:27.762 +01:00 [INF] HTTP OPTIONS /api/timeentries responded 204 in 0.2975 ms
+2025-10-28 17:20:27.762 +01:00 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5000/api/timeentries - 204 null null 0.3682ms
+2025-10-28 17:20:27.762 +01:00 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5000/api/timeentries - 204 null null 0.4624ms
+2025-10-28 17:20:27.762 +01:00 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5000/api/statistics/dashboard - 204 null null 9.2024ms
+2025-10-28 17:20:27.762 +01:00 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5000/api/statistics/present - 204 null null 0.6524ms
+2025-10-28 17:20:27.766 +01:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/api/statistics/present - null null
+2025-10-28 17:20:27.766 +01:00 [INF] CORS policy execution successful.
+2025-10-28 17:20:27.766 +01:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/api/statistics/dashboard - null null
+2025-10-28 17:20:27.766 +01:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/api/timeentries - null null
+2025-10-28 17:20:27.766 +01:00 [INF] CORS policy execution successful.
+2025-10-28 17:20:27.766 +01:00 [INF] CORS policy execution successful.
+2025-10-28 17:20:27.777 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT `u`.`Id`, `u`.`BadgeCode`, `u`.`CreatedAt`, `u`.`CurrentWorkScheduleId`, `u`.`DefaultSiteId`, `u`.`DepartmentId`, `u`.`Email`, `u`.`FirstName`, `u`.`IsActive`, `u`.`LastName`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UpdatedAt`, `u`.`Username`
+FROM `Users` AS `u`
+WHERE `u`.`Id` = @__p_0
+LIMIT 1
+2025-10-28 17:20:27.777 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT `u`.`Id`, `u`.`BadgeCode`, `u`.`CreatedAt`, `u`.`CurrentWorkScheduleId`, `u`.`DefaultSiteId`, `u`.`DepartmentId`, `u`.`Email`, `u`.`FirstName`, `u`.`IsActive`, `u`.`LastName`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UpdatedAt`, `u`.`Username`
+FROM `Users` AS `u`
+WHERE `u`.`Id` = @__p_0
+LIMIT 1
+2025-10-28 17:20:27.777 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT `u`.`Id`, `u`.`BadgeCode`, `u`.`CreatedAt`, `u`.`CurrentWorkScheduleId`, `u`.`DefaultSiteId`, `u`.`DepartmentId`, `u`.`Email`, `u`.`FirstName`, `u`.`IsActive`, `u`.`LastName`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UpdatedAt`, `u`.`Username`
+FROM `Users` AS `u`
+WHERE `u`.`Id` = @__p_0
+LIMIT 1
+2025-10-28 17:20:27.778 +01:00 [INF] Executing endpoint 'BadgeSystem.API.Controllers.TimeEntriesController.GetAllTimeEntries (BadgeSystem.API)'
+2025-10-28 17:20:27.778 +01:00 [INF] Executing endpoint 'BadgeSystem.API.Controllers.StatisticsController.GetDashboardStats (BadgeSystem.API)'
+2025-10-28 17:20:27.778 +01:00 [INF] Executing endpoint 'BadgeSystem.API.Controllers.StatisticsController.GetPresentEmployees (BadgeSystem.API)'
+2025-10-28 17:20:27.778 +01:00 [INF] Route matched with {action = "GetAllTimeEntries", controller = "TimeEntries"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAllTimeEntries(System.Nullable`1[System.DateTime], System.Nullable`1[System.DateTime]) on controller BadgeSystem.API.Controllers.TimeEntriesController (BadgeSystem.API).
+2025-10-28 17:20:27.778 +01:00 [INF] Route matched with {action = "GetDashboardStats", controller = "Statistics"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetDashboardStats() on controller BadgeSystem.API.Controllers.StatisticsController (BadgeSystem.API).
+2025-10-28 17:20:27.778 +01:00 [INF] Route matched with {action = "GetPresentEmployees", controller = "Statistics"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetPresentEmployees(System.Nullable`1[System.Int32]) on controller BadgeSystem.API.Controllers.StatisticsController (BadgeSystem.API).
+2025-10-28 17:20:27.780 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT `t`.`Id`, `t`.`BadgeCode`, `t`.`BadgeType`, `t`.`CreatedAt`, `t`.`DeviceInfo`, `t`.`EntryType`, `t`.`Latitude`, `t`.`Longitude`, `t`.`Timestamp`, `t`.`UserId`, `u`.`Id`, `u`.`BadgeCode`, `u`.`CreatedAt`, `u`.`CurrentWorkScheduleId`, `u`.`DefaultSiteId`, `u`.`DepartmentId`, `u`.`Email`, `u`.`FirstName`, `u`.`IsActive`, `u`.`LastName`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UpdatedAt`, `u`.`Username`
+FROM `TimeEntries` AS `t`
+INNER JOIN `Users` AS `u` ON `t`.`UserId` = `u`.`Id`
+ORDER BY `t`.`Timestamp` DESC
+2025-10-28 17:20:27.780 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[@__today_0='?' (DbType = DateTime)], CommandType='"Text"', CommandTimeout='30']
+SELECT `w`.`Id`, `w`.`CreatedAt`, `w`.`Date`, `w`.`Duration`, `w`.`EntryTime`, `w`.`ExitTime`, `w`.`UserId`, `u`.`Id`, `u`.`BadgeCode`, `u`.`CreatedAt`, `u`.`CurrentWorkScheduleId`, `u`.`DefaultSiteId`, `u`.`DepartmentId`, `u`.`Email`, `u`.`FirstName`, `u`.`IsActive`, `u`.`LastName`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UpdatedAt`, `u`.`Username`, `d`.`Id`, `d`.`CreatedAt`, `d`.`Description`, `d`.`ManagerId`, `d`.`Name`, `d`.`UpdatedAt`
+FROM `WorkSessions` AS `w`
+INNER JOIN `Users` AS `u` ON `w`.`UserId` = `u`.`Id`
+LEFT JOIN `Departments` AS `d` ON `u`.`DepartmentId` = `d`.`Id`
+WHERE (`w`.`Date` = @__today_0) AND `w`.`ExitTime` IS NULL
+2025-10-28 17:20:27.780 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM `Users` AS `u`
+WHERE `u`.`IsActive` AND (`u`.`Role` = 'Employee')
+2025-10-28 17:20:27.781 +01:00 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[BadgeSystem.API.Services.UserPresenceStatus, BadgeSystem.API, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-10-28 17:20:27.781 +01:00 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[BadgeSystem.API.Models.DTOs.TimeEntryDto, BadgeSystem.API, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-10-28 17:20:27.781 +01:00 [INF] Executed action BadgeSystem.API.Controllers.TimeEntriesController.GetAllTimeEntries (BadgeSystem.API) in 3.107ms
+2025-10-28 17:20:27.781 +01:00 [INF] Executed action BadgeSystem.API.Controllers.StatisticsController.GetPresentEmployees (BadgeSystem.API) in 3.1068ms
+2025-10-28 17:20:27.781 +01:00 [INF] Executed endpoint 'BadgeSystem.API.Controllers.TimeEntriesController.GetAllTimeEntries (BadgeSystem.API)'
+2025-10-28 17:20:27.781 +01:00 [INF] Executed endpoint 'BadgeSystem.API.Controllers.StatisticsController.GetPresentEmployees (BadgeSystem.API)'
+2025-10-28 17:20:27.781 +01:00 [INF] HTTP GET /api/statistics/present responded 200 in 15.1195 ms
+2025-10-28 17:20:27.781 +01:00 [INF] HTTP GET /api/timeentries responded 200 in 14.5783 ms
+2025-10-28 17:20:27.781 +01:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/api/timeentries - 200 null application/json; charset=utf-8 14.8105ms
+2025-10-28 17:20:27.781 +01:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/api/statistics/present - 200 null application/json; charset=utf-8 15.4426ms
+2025-10-28 17:20:27.783 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[@__today_0='?' (DbType = DateTime)], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM `WorkSessions` AS `w`
+WHERE (`w`.`Date` = @__today_0) AND `w`.`ExitTime` IS NULL
+2025-10-28 17:20:27.783 +01:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/api/statistics/present - null null
+2025-10-28 17:20:27.783 +01:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/api/timeentries - null null
+2025-10-28 17:20:27.783 +01:00 [INF] CORS policy execution successful.
+2025-10-28 17:20:27.783 +01:00 [INF] CORS policy execution successful.
+2025-10-28 17:20:27.786 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[@__today_0='?' (DbType = DateTime)], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM `TimeEntries` AS `t`
+WHERE CONVERT(`t`.`Timestamp`, date) = @__today_0
+2025-10-28 17:20:27.791 +01:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM `Departments` AS `d`
+2025-10-28 17:20:27.791 +01:00 [INF] Executing OkObjectResult, writing value of type 'BadgeSystem.API.Services.DashboardStats'.
+2025-10-28 17:20:27.792 +01:00 [INF] Executed action BadgeSystem.API.Controllers.StatisticsController.GetDashboardStats (BadgeSystem.API) in 13.8227ms
+2025-10-28 17:20:27.792 +01:00 [INF] Executed endpoint 'BadgeSystem.API.Controllers.StatisticsController.GetDashboardStats (BadgeSystem.API)'
+2025-10-28 17:20:27.792 +01:00 [INF] HTTP GET /api/statistics/dashboard responded 200 in 25.3611 ms
+2025-10-28 17:20:27.792 +01:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/api/statistics/dashboard - 200 null application/json; charset=utf-8 25.6528ms
+2025-10-28 17:20:27.793 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT `u`.`Id`, `u`.`BadgeCode`, `u`.`CreatedAt`, `u`.`CurrentWorkScheduleId`, `u`.`DefaultSiteId`, `u`.`DepartmentId`, `u`.`Email`, `u`.`FirstName`, `u`.`IsActive`, `u`.`LastName`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UpdatedAt`, `u`.`Username`
+FROM `Users` AS `u`
+WHERE `u`.`Id` = @__p_0
+LIMIT 1
+2025-10-28 17:20:27.793 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT `u`.`Id`, `u`.`BadgeCode`, `u`.`CreatedAt`, `u`.`CurrentWorkScheduleId`, `u`.`DefaultSiteId`, `u`.`DepartmentId`, `u`.`Email`, `u`.`FirstName`, `u`.`IsActive`, `u`.`LastName`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UpdatedAt`, `u`.`Username`
+FROM `Users` AS `u`
+WHERE `u`.`Id` = @__p_0
+LIMIT 1
+2025-10-28 17:20:27.793 +01:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/api/statistics/dashboard - null null
+2025-10-28 17:20:27.794 +01:00 [INF] Executing endpoint 'BadgeSystem.API.Controllers.StatisticsController.GetPresentEmployees (BadgeSystem.API)'
+2025-10-28 17:20:27.794 +01:00 [INF] Executing endpoint 'BadgeSystem.API.Controllers.TimeEntriesController.GetAllTimeEntries (BadgeSystem.API)'
+2025-10-28 17:20:27.794 +01:00 [INF] CORS policy execution successful.
+2025-10-28 17:20:27.794 +01:00 [INF] Route matched with {action = "GetAllTimeEntries", controller = "TimeEntries"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAllTimeEntries(System.Nullable`1[System.DateTime], System.Nullable`1[System.DateTime]) on controller BadgeSystem.API.Controllers.TimeEntriesController (BadgeSystem.API).
+2025-10-28 17:20:27.794 +01:00 [INF] Route matched with {action = "GetPresentEmployees", controller = "Statistics"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetPresentEmployees(System.Nullable`1[System.Int32]) on controller BadgeSystem.API.Controllers.StatisticsController (BadgeSystem.API).
+2025-10-28 17:20:27.796 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT `t`.`Id`, `t`.`BadgeCode`, `t`.`BadgeType`, `t`.`CreatedAt`, `t`.`DeviceInfo`, `t`.`EntryType`, `t`.`Latitude`, `t`.`Longitude`, `t`.`Timestamp`, `t`.`UserId`, `u`.`Id`, `u`.`BadgeCode`, `u`.`CreatedAt`, `u`.`CurrentWorkScheduleId`, `u`.`DefaultSiteId`, `u`.`DepartmentId`, `u`.`Email`, `u`.`FirstName`, `u`.`IsActive`, `u`.`LastName`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UpdatedAt`, `u`.`Username`
+FROM `TimeEntries` AS `t`
+INNER JOIN `Users` AS `u` ON `t`.`UserId` = `u`.`Id`
+ORDER BY `t`.`Timestamp` DESC
+2025-10-28 17:20:27.796 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[@__today_0='?' (DbType = DateTime)], CommandType='"Text"', CommandTimeout='30']
+SELECT `w`.`Id`, `w`.`CreatedAt`, `w`.`Date`, `w`.`Duration`, `w`.`EntryTime`, `w`.`ExitTime`, `w`.`UserId`, `u`.`Id`, `u`.`BadgeCode`, `u`.`CreatedAt`, `u`.`CurrentWorkScheduleId`, `u`.`DefaultSiteId`, `u`.`DepartmentId`, `u`.`Email`, `u`.`FirstName`, `u`.`IsActive`, `u`.`LastName`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UpdatedAt`, `u`.`Username`, `d`.`Id`, `d`.`CreatedAt`, `d`.`Description`, `d`.`ManagerId`, `d`.`Name`, `d`.`UpdatedAt`
+FROM `WorkSessions` AS `w`
+INNER JOIN `Users` AS `u` ON `w`.`UserId` = `u`.`Id`
+LEFT JOIN `Departments` AS `d` ON `u`.`DepartmentId` = `d`.`Id`
+WHERE (`w`.`Date` = @__today_0) AND `w`.`ExitTime` IS NULL
+2025-10-28 17:20:27.796 +01:00 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[BadgeSystem.API.Services.UserPresenceStatus, BadgeSystem.API, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-10-28 17:20:27.796 +01:00 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[BadgeSystem.API.Models.DTOs.TimeEntryDto, BadgeSystem.API, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-10-28 17:20:27.796 +01:00 [INF] Executed action BadgeSystem.API.Controllers.StatisticsController.GetPresentEmployees (BadgeSystem.API) in 2.5287ms
+2025-10-28 17:20:27.796 +01:00 [INF] Executed action BadgeSystem.API.Controllers.TimeEntriesController.GetAllTimeEntries (BadgeSystem.API) in 2.5548ms
+2025-10-28 17:20:27.796 +01:00 [INF] Executed endpoint 'BadgeSystem.API.Controllers.StatisticsController.GetPresentEmployees (BadgeSystem.API)'
+2025-10-28 17:20:27.796 +01:00 [INF] Executed endpoint 'BadgeSystem.API.Controllers.TimeEntriesController.GetAllTimeEntries (BadgeSystem.API)'
+2025-10-28 17:20:27.796 +01:00 [INF] HTTP GET /api/statistics/present responded 200 in 13.3826 ms
+2025-10-28 17:20:27.796 +01:00 [INF] HTTP GET /api/timeentries responded 200 in 13.3482 ms
+2025-10-28 17:20:27.797 +01:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/api/timeentries - 200 null application/json; charset=utf-8 13.6807ms
+2025-10-28 17:20:27.797 +01:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/api/statistics/present - 200 null application/json; charset=utf-8 13.6109ms
+2025-10-28 17:20:27.801 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT `u`.`Id`, `u`.`BadgeCode`, `u`.`CreatedAt`, `u`.`CurrentWorkScheduleId`, `u`.`DefaultSiteId`, `u`.`DepartmentId`, `u`.`Email`, `u`.`FirstName`, `u`.`IsActive`, `u`.`LastName`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UpdatedAt`, `u`.`Username`
+FROM `Users` AS `u`
+WHERE `u`.`Id` = @__p_0
+LIMIT 1
+2025-10-28 17:20:27.801 +01:00 [INF] Executing endpoint 'BadgeSystem.API.Controllers.StatisticsController.GetDashboardStats (BadgeSystem.API)'
+2025-10-28 17:20:27.802 +01:00 [INF] Route matched with {action = "GetDashboardStats", controller = "Statistics"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetDashboardStats() on controller BadgeSystem.API.Controllers.StatisticsController (BadgeSystem.API).
+2025-10-28 17:20:27.805 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM `Users` AS `u`
+WHERE `u`.`IsActive` AND (`u`.`Role` = 'Employee')
+2025-10-28 17:20:27.809 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[@__today_0='?' (DbType = DateTime)], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM `WorkSessions` AS `w`
+WHERE (`w`.`Date` = @__today_0) AND `w`.`ExitTime` IS NULL
+2025-10-28 17:20:27.812 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[@__today_0='?' (DbType = DateTime)], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM `TimeEntries` AS `t`
+WHERE CONVERT(`t`.`Timestamp`, date) = @__today_0
+2025-10-28 17:20:27.814 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM `Departments` AS `d`
+2025-10-28 17:20:27.815 +01:00 [INF] Executing OkObjectResult, writing value of type 'BadgeSystem.API.Services.DashboardStats'.
+2025-10-28 17:20:27.815 +01:00 [INF] Executed action BadgeSystem.API.Controllers.StatisticsController.GetDashboardStats (BadgeSystem.API) in 13.0585ms
+2025-10-28 17:20:27.815 +01:00 [INF] Executed endpoint 'BadgeSystem.API.Controllers.StatisticsController.GetDashboardStats (BadgeSystem.API)'
+2025-10-28 17:20:27.815 +01:00 [INF] HTTP GET /api/statistics/dashboard responded 200 in 21.3226 ms
+2025-10-28 17:20:27.815 +01:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/api/statistics/dashboard - 200 null application/json; charset=utf-8 21.6628ms
+2025-10-28 17:23:49.124 +01:00 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5000/api/departments - null null
+2025-10-28 17:23:49.125 +01:00 [INF] CORS policy execution successful.
+2025-10-28 17:23:49.125 +01:00 [INF] HTTP OPTIONS /api/departments responded 204 in 0.1372 ms
+2025-10-28 17:23:49.125 +01:00 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5000/api/departments - 204 null null 0.5401ms
+2025-10-28 17:23:49.129 +01:00 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5000/api/users - null null
+2025-10-28 17:23:49.129 +01:00 [INF] CORS policy execution successful.
+2025-10-28 17:23:49.129 +01:00 [INF] HTTP OPTIONS /api/users responded 204 in 0.1158 ms
+2025-10-28 17:23:49.129 +01:00 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5000/api/users - 204 null null 0.4379ms
+2025-10-28 17:23:49.129 +01:00 [INF] Request starting HTTP/1.1 OPTIONS http://localhost:5000/api/users - null null
+2025-10-28 17:23:49.129 +01:00 [INF] CORS policy execution successful.
+2025-10-28 17:23:49.130 +01:00 [INF] HTTP OPTIONS /api/users responded 204 in 0.1029 ms
+2025-10-28 17:23:49.130 +01:00 [INF] Request finished HTTP/1.1 OPTIONS http://localhost:5000/api/users - 204 null null 0.4332ms
+2025-10-28 17:23:49.147 +01:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/api/departments - null null
+2025-10-28 17:23:49.148 +01:00 [INF] CORS policy execution successful.
+2025-10-28 17:23:49.157 +01:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/api/users - null null
+2025-10-28 17:23:49.157 +01:00 [INF] CORS policy execution successful.
+2025-10-28 17:23:49.161 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT `u`.`Id`, `u`.`BadgeCode`, `u`.`CreatedAt`, `u`.`CurrentWorkScheduleId`, `u`.`DefaultSiteId`, `u`.`DepartmentId`, `u`.`Email`, `u`.`FirstName`, `u`.`IsActive`, `u`.`LastName`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UpdatedAt`, `u`.`Username`
+FROM `Users` AS `u`
+WHERE `u`.`Id` = @__p_0
+LIMIT 1
+2025-10-28 17:23:49.161 +01:00 [INF] Executing endpoint 'BadgeSystem.API.Controllers.DepartmentsController.GetAllDepartments (BadgeSystem.API)'
+2025-10-28 17:23:49.161 +01:00 [INF] Route matched with {action = "GetAllDepartments", controller = "Departments"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAllDepartments() on controller BadgeSystem.API.Controllers.DepartmentsController (BadgeSystem.API).
+2025-10-28 17:23:49.164 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT `d`.`Id`, `d`.`CreatedAt`, `d`.`Description`, `d`.`ManagerId`, `d`.`Name`, `d`.`UpdatedAt`, `u`.`Id`, `u`.`BadgeCode`, `u`.`CreatedAt`, `u`.`CurrentWorkScheduleId`, `u`.`DefaultSiteId`, `u`.`DepartmentId`, `u`.`Email`, `u`.`FirstName`, `u`.`IsActive`, `u`.`LastName`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UpdatedAt`, `u`.`Username`, `u0`.`Id`, `u0`.`BadgeCode`, `u0`.`CreatedAt`, `u0`.`CurrentWorkScheduleId`, `u0`.`DefaultSiteId`, `u0`.`DepartmentId`, `u0`.`Email`, `u0`.`FirstName`, `u0`.`IsActive`, `u0`.`LastName`, `u0`.`PasswordHash`, `u0`.`Role`, `u0`.`UpdatedAt`, `u0`.`Username`
+FROM `Departments` AS `d`
+LEFT JOIN `Users` AS `u` ON `d`.`ManagerId` = `u`.`Id`
+LEFT JOIN `Users` AS `u0` ON `d`.`Id` = `u0`.`DepartmentId`
+ORDER BY `d`.`Id`, `u`.`Id`
+2025-10-28 17:23:49.165 +01:00 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[BadgeSystem.API.Models.DTOs.DepartmentDto, BadgeSystem.API, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-10-28 17:23:49.166 +01:00 [INF] Executed action BadgeSystem.API.Controllers.DepartmentsController.GetAllDepartments (BadgeSystem.API) in 3.9113ms
+2025-10-28 17:23:49.166 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT `u`.`Id`, `u`.`BadgeCode`, `u`.`CreatedAt`, `u`.`CurrentWorkScheduleId`, `u`.`DefaultSiteId`, `u`.`DepartmentId`, `u`.`Email`, `u`.`FirstName`, `u`.`IsActive`, `u`.`LastName`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UpdatedAt`, `u`.`Username`
+FROM `Users` AS `u`
+WHERE `u`.`Id` = @__p_0
+LIMIT 1
+2025-10-28 17:23:49.166 +01:00 [INF] Executed endpoint 'BadgeSystem.API.Controllers.DepartmentsController.GetAllDepartments (BadgeSystem.API)'
+2025-10-28 17:23:49.166 +01:00 [INF] HTTP GET /api/departments responded 200 in 18.2008 ms
+2025-10-28 17:23:49.166 +01:00 [INF] Executing endpoint 'BadgeSystem.API.Controllers.UsersController.GetAllUsers (BadgeSystem.API)'
+2025-10-28 17:23:49.166 +01:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/api/departments - 200 null application/json; charset=utf-8 18.5754ms
+2025-10-28 17:23:49.166 +01:00 [INF] Route matched with {action = "GetAllUsers", controller = "Users"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAllUsers() on controller BadgeSystem.API.Controllers.UsersController (BadgeSystem.API).
+2025-10-28 17:23:49.169 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT `u`.`Id`, `u`.`BadgeCode`, `u`.`CreatedAt`, `u`.`CurrentWorkScheduleId`, `u`.`DefaultSiteId`, `u`.`DepartmentId`, `u`.`Email`, `u`.`FirstName`, `u`.`IsActive`, `u`.`LastName`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UpdatedAt`, `u`.`Username`, `d`.`Id`, `d`.`CreatedAt`, `d`.`Description`, `d`.`ManagerId`, `d`.`Name`, `d`.`UpdatedAt`
+FROM `Users` AS `u`
+LEFT JOIN `Departments` AS `d` ON `u`.`DepartmentId` = `d`.`Id`
+WHERE `u`.`IsActive`
+2025-10-28 17:23:49.169 +01:00 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[BadgeSystem.API.Models.DTOs.UserDto, BadgeSystem.API, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-10-28 17:23:49.170 +01:00 [INF] Executed action BadgeSystem.API.Controllers.UsersController.GetAllUsers (BadgeSystem.API) in 3.2002ms
+2025-10-28 17:23:49.170 +01:00 [INF] Executed endpoint 'BadgeSystem.API.Controllers.UsersController.GetAllUsers (BadgeSystem.API)'
+2025-10-28 17:23:49.170 +01:00 [INF] HTTP GET /api/users responded 200 in 12.3031 ms
+2025-10-28 17:23:49.170 +01:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/api/users - 200 null application/json; charset=utf-8 12.6738ms
+2025-10-28 17:23:49.197 +01:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/api/users - null null
+2025-10-28 17:23:49.197 +01:00 [INF] Request starting HTTP/1.1 GET http://localhost:5000/api/departments - null null
+2025-10-28 17:23:49.197 +01:00 [INF] CORS policy execution successful.
+2025-10-28 17:23:49.197 +01:00 [INF] CORS policy execution successful.
+2025-10-28 17:23:49.208 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT `u`.`Id`, `u`.`BadgeCode`, `u`.`CreatedAt`, `u`.`CurrentWorkScheduleId`, `u`.`DefaultSiteId`, `u`.`DepartmentId`, `u`.`Email`, `u`.`FirstName`, `u`.`IsActive`, `u`.`LastName`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UpdatedAt`, `u`.`Username`
+FROM `Users` AS `u`
+WHERE `u`.`Id` = @__p_0
+LIMIT 1
+2025-10-28 17:23:49.208 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT `u`.`Id`, `u`.`BadgeCode`, `u`.`CreatedAt`, `u`.`CurrentWorkScheduleId`, `u`.`DefaultSiteId`, `u`.`DepartmentId`, `u`.`Email`, `u`.`FirstName`, `u`.`IsActive`, `u`.`LastName`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UpdatedAt`, `u`.`Username`
+FROM `Users` AS `u`
+WHERE `u`.`Id` = @__p_0
+LIMIT 1
+2025-10-28 17:23:49.208 +01:00 [INF] Executing endpoint 'BadgeSystem.API.Controllers.UsersController.GetAllUsers (BadgeSystem.API)'
+2025-10-28 17:23:49.208 +01:00 [INF] Executing endpoint 'BadgeSystem.API.Controllers.DepartmentsController.GetAllDepartments (BadgeSystem.API)'
+2025-10-28 17:23:49.208 +01:00 [INF] Route matched with {action = "GetAllDepartments", controller = "Departments"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAllDepartments() on controller BadgeSystem.API.Controllers.DepartmentsController (BadgeSystem.API).
+2025-10-28 17:23:49.208 +01:00 [INF] Route matched with {action = "GetAllUsers", controller = "Users"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAllUsers() on controller BadgeSystem.API.Controllers.UsersController (BadgeSystem.API).
+2025-10-28 17:23:49.211 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT `d`.`Id`, `d`.`CreatedAt`, `d`.`Description`, `d`.`ManagerId`, `d`.`Name`, `d`.`UpdatedAt`, `u`.`Id`, `u`.`BadgeCode`, `u`.`CreatedAt`, `u`.`CurrentWorkScheduleId`, `u`.`DefaultSiteId`, `u`.`DepartmentId`, `u`.`Email`, `u`.`FirstName`, `u`.`IsActive`, `u`.`LastName`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UpdatedAt`, `u`.`Username`, `u0`.`Id`, `u0`.`BadgeCode`, `u0`.`CreatedAt`, `u0`.`CurrentWorkScheduleId`, `u0`.`DefaultSiteId`, `u0`.`DepartmentId`, `u0`.`Email`, `u0`.`FirstName`, `u0`.`IsActive`, `u0`.`LastName`, `u0`.`PasswordHash`, `u0`.`Role`, `u0`.`UpdatedAt`, `u0`.`Username`
+FROM `Departments` AS `d`
+LEFT JOIN `Users` AS `u` ON `d`.`ManagerId` = `u`.`Id`
+LEFT JOIN `Users` AS `u0` ON `d`.`Id` = `u0`.`DepartmentId`
+ORDER BY `d`.`Id`, `u`.`Id`
+2025-10-28 17:23:49.211 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT `u`.`Id`, `u`.`BadgeCode`, `u`.`CreatedAt`, `u`.`CurrentWorkScheduleId`, `u`.`DefaultSiteId`, `u`.`DepartmentId`, `u`.`Email`, `u`.`FirstName`, `u`.`IsActive`, `u`.`LastName`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UpdatedAt`, `u`.`Username`, `d`.`Id`, `d`.`CreatedAt`, `d`.`Description`, `d`.`ManagerId`, `d`.`Name`, `d`.`UpdatedAt`
+FROM `Users` AS `u`
+LEFT JOIN `Departments` AS `d` ON `u`.`DepartmentId` = `d`.`Id`
+WHERE `u`.`IsActive`
+2025-10-28 17:23:49.211 +01:00 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[BadgeSystem.API.Models.DTOs.DepartmentDto, BadgeSystem.API, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-10-28 17:23:49.211 +01:00 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[BadgeSystem.API.Models.DTOs.UserDto, BadgeSystem.API, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-10-28 17:23:49.211 +01:00 [INF] Executed action BadgeSystem.API.Controllers.DepartmentsController.GetAllDepartments (BadgeSystem.API) in 2.735ms
+2025-10-28 17:23:49.211 +01:00 [INF] Executed action BadgeSystem.API.Controllers.UsersController.GetAllUsers (BadgeSystem.API) in 2.7138ms
+2025-10-28 17:23:49.211 +01:00 [INF] Executed endpoint 'BadgeSystem.API.Controllers.DepartmentsController.GetAllDepartments (BadgeSystem.API)'
+2025-10-28 17:23:49.211 +01:00 [INF] Executed endpoint 'BadgeSystem.API.Controllers.UsersController.GetAllUsers (BadgeSystem.API)'
+2025-10-28 17:23:49.211 +01:00 [INF] HTTP GET /api/departments responded 200 in 14.1789 ms
+2025-10-28 17:23:49.211 +01:00 [INF] HTTP GET /api/users responded 200 in 14.1267 ms
+2025-10-28 17:23:49.212 +01:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/api/departments - 200 null application/json; charset=utf-8 14.5085ms
+2025-10-28 17:23:49.212 +01:00 [INF] Request finished HTTP/1.1 GET http://localhost:5000/api/users - 200 null application/json; charset=utf-8 14.5163ms
+2025-10-28 17:26:05.618 +01:00 [INF] Executed DbCommand (7ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT CASE WHEN COUNT(*) = 0 THEN FALSE ELSE TRUE END
+FROM information_schema.tables
+WHERE table_type = 'BASE TABLE' AND table_schema = 'BadgeSystemDB'
+2025-10-28 17:26:05.817 +01:00 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM `Users` AS `u`)
+2025-10-28 17:26:05.821 +01:00 [INF] Badge System API started successfully!
+2025-10-28 17:26:05.840 +01:00 [INF] User profile is available. Using 'C:\Users\andrea.marcelli\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2025-10-28 17:26:05.902 +01:00 [INF] Now listening on: http://localhost:5000
+2025-10-28 17:26:05.904 +01:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-10-28 17:26:05.904 +01:00 [INF] Hosting environment: Development
+2025-10-28 17:26:05.904 +01:00 [INF] Content root path: C:\Repos\SmartTimbra\BadgeSystem.API
+2025-10-28 17:27:25.343 +01:00 [INF] Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+2025-10-28 17:27:25.424 +01:00 [INF] Executed DbCommand (6ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT GET_LOCK('__BadgeSystemDB_EFMigrationsLock', 259200)
+2025-10-28 17:27:25.525 +01:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE IF NOT EXISTS `__EFMigrationsHistory` (
+    `MigrationId` varchar(150) CHARACTER SET utf8mb4 NOT NULL,
+    `ProductVersion` varchar(32) CHARACTER SET utf8mb4 NOT NULL,
+    CONSTRAINT `PK___EFMigrationsHistory` PRIMARY KEY (`MigrationId`)
+) CHARACTER SET=utf8mb4;
+2025-10-28 17:27:25.567 +01:00 [INF] Executed DbCommand (10ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1 FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_SCHEMA='BadgeSystemDB' AND TABLE_NAME='__EFMigrationsHistory';
+2025-10-28 17:27:25.573 +01:00 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT `MigrationId`, `ProductVersion`
+FROM `__EFMigrationsHistory`
+ORDER BY `MigrationId`;
+2025-10-28 17:27:25.589 +01:00 [INF] Applying migration '20251028162510_AddVehicleExpiryDates'.
+2025-10-28 17:27:25.627 +01:00 [INF] Executed DbCommand (6ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+ALTER TABLE `Vehicles` ADD `InspectionExpiryDate` datetime(6) NULL;
+2025-10-28 17:27:25.632 +01:00 [INF] Executed DbCommand (5ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+ALTER TABLE `Vehicles` ADD `InsuranceExpiryDate` datetime(6) NULL;
+2025-10-28 17:27:25.637 +01:00 [INF] Executed DbCommand (5ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+ALTER TABLE `Vehicles` ADD `TaxExpiryDate` datetime(6) NULL;
+2025-10-28 17:27:25.640 +01:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO `__EFMigrationsHistory` (`MigrationId`, `ProductVersion`)
+VALUES ('20251028162510_AddVehicleExpiryDates', '9.0.0');
+2025-10-28 17:27:25.647 +01:00 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT RELEASE_LOCK('__BadgeSystemDB_EFMigrationsLock')
+2025-10-28 17:27:25.885 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM `Users` AS `u`)
+2025-10-28 17:27:25.889 +01:00 [INF] Badge System API started successfully!
+2025-10-28 17:27:25.918 +01:00 [INF] User profile is available. Using 'C:\Users\andrea.marcelli\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2025-10-28 17:27:26.056 +01:00 [INF] Now listening on: http://localhost:5000
+2025-10-28 17:27:26.058 +01:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-10-28 17:27:26.058 +01:00 [INF] Hosting environment: Development
+2025-10-28 17:27:26.058 +01:00 [INF] Content root path: C:\Repos\SmartTimbra\BadgeSystem.API
+2025-10-28 17:30:07.607 +01:00 [INF] Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+2025-10-28 17:30:07.657 +01:00 [INF] Executed DbCommand (5ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT GET_LOCK('__BadgeSystemDB_EFMigrationsLock', 259200)
+2025-10-28 17:30:07.712 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE IF NOT EXISTS `__EFMigrationsHistory` (
+    `MigrationId` varchar(150) CHARACTER SET utf8mb4 NOT NULL,
+    `ProductVersion` varchar(32) CHARACTER SET utf8mb4 NOT NULL,
+    CONSTRAINT `PK___EFMigrationsHistory` PRIMARY KEY (`MigrationId`)
+) CHARACTER SET=utf8mb4;
+2025-10-28 17:30:07.728 +01:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1 FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_SCHEMA='BadgeSystemDB' AND TABLE_NAME='__EFMigrationsHistory';
+2025-10-28 17:30:07.731 +01:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT `MigrationId`, `ProductVersion`
+FROM `__EFMigrationsHistory`
+ORDER BY `MigrationId`;
+2025-10-28 17:30:07.738 +01:00 [INF] No migrations were applied. The database is already up to date.
+2025-10-28 17:30:07.743 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT RELEASE_LOCK('__BadgeSystemDB_EFMigrationsLock')
+2025-10-28 17:30:07.911 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM `Users` AS `u`)
+2025-10-28 17:30:07.950 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM `Users` AS `u`
+2025-10-28 17:30:07.952 +01:00 [INF] Starting demo data seeding...
+2025-10-28 17:30:07.978 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM `Departments` AS `d`
+    WHERE `d`.`Name` = 'Produzione')
+2025-10-28 17:30:08.189 +01:00 [INF] Executed DbCommand (31ms) [Parameters=[@p0='?' (DbType = DateTime), @p1='?' (Size = 500), @p2='?' (DbType = Int32), @p3='?' (Size = 100), @p4='?' (DbType = DateTime), @p5='?' (DbType = DateTime), @p6='?' (Size = 500), @p7='?' (DbType = Int32), @p8='?' (Size = 100), @p9='?' (DbType = DateTime), @p10='?' (DbType = DateTime), @p11='?' (Size = 500), @p12='?' (DbType = Int32), @p13='?' (Size = 100), @p14='?' (DbType = DateTime)], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO `Departments` (`CreatedAt`, `Description`, `ManagerId`, `Name`, `UpdatedAt`)
+VALUES (@p0, @p1, @p2, @p3, @p4);
+SELECT `Id`
+FROM `Departments`
+WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+
+INSERT INTO `Departments` (`CreatedAt`, `Description`, `ManagerId`, `Name`, `UpdatedAt`)
+VALUES (@p5, @p6, @p7, @p8, @p9);
+SELECT `Id`
+FROM `Departments`
+WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+
+INSERT INTO `Departments` (`CreatedAt`, `Description`, `ManagerId`, `Name`, `UpdatedAt`)
+VALUES (@p10, @p11, @p12, @p13, @p14);
+SELECT `Id`
+FROM `Departments`
+WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+2025-10-28 17:30:08.220 +01:00 [INF] Created 3 departments
+2025-10-28 17:30:08.223 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM `Users` AS `u`
+2025-10-28 17:30:08.255 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT `d`.`Id`, `d`.`CreatedAt`, `d`.`Description`, `d`.`ManagerId`, `d`.`Name`, `d`.`UpdatedAt`
+FROM `Departments` AS `d`
+WHERE `d`.`Name` = 'Produzione'
+LIMIT 1
+2025-10-28 17:30:08.263 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT `d`.`Id`, `d`.`CreatedAt`, `d`.`Description`, `d`.`ManagerId`, `d`.`Name`, `d`.`UpdatedAt`
+FROM `Departments` AS `d`
+WHERE `d`.`Name` = 'Logistica'
+LIMIT 1
+2025-10-28 17:30:08.268 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT `d`.`Id`, `d`.`CreatedAt`, `d`.`Description`, `d`.`ManagerId`, `d`.`Name`, `d`.`UpdatedAt`
+FROM `Departments` AS `d`
+WHERE `d`.`Name` = 'Amministrazione'
+LIMIT 1
+2025-10-28 17:30:09.625 +01:00 [INF] Executed DbCommand (5ms) [Parameters=[@p0='?' (Size = 50), @p1='?' (DbType = DateTime), @p2='?' (DbType = Int32), @p3='?' (DbType = Int32), @p4='?' (DbType = Int32), @p5='?' (Size = 100), @p6='?' (Size = 50), @p7='?' (DbType = Boolean), @p8='?' (Size = 50), @p9='?' (Size = 4000), @p10='?' (Size = 20), @p11='?' (DbType = DateTime), @p12='?' (Size = 50), @p13='?' (Size = 50), @p14='?' (DbType = DateTime), @p15='?' (DbType = Int32), @p16='?' (DbType = Int32), @p17='?' (DbType = Int32), @p18='?' (Size = 100), @p19='?' (Size = 50), @p20='?' (DbType = Boolean), @p21='?' (Size = 50), @p22='?' (Size = 4000), @p23='?' (Size = 20), @p24='?' (DbType = DateTime), @p25='?' (Size = 50), @p26='?' (Size = 50), @p27='?' (DbType = DateTime), @p28='?' (DbType = Int32), @p29='?' (DbType = Int32), @p30='?' (DbType = Int32), @p31='?' (Size = 100), @p32='?' (Size = 50), @p33='?' (DbType = Boolean), @p34='?' (Size = 50), @p35='?' (Size = 4000), @p36='?' (Size = 20), @p37='?' (DbType = DateTime), @p38='?' (Size = 50), @p39='?' (Size = 50), @p40='?' (DbType = DateTime), @p41='?' (DbType = Int32), @p42='?' (DbType = Int32), @p43='?' (DbType = Int32), @p44='?' (Size = 100), @p45='?' (Size = 50), @p46='?' (DbType = Boolean), @p47='?' (Size = 50), @p48='?' (Size = 4000), @p49='?' (Size = 20), @p50='?' (DbType = DateTime), @p51='?' (Size = 50), @p52='?' (Size = 50), @p53='?' (DbType = DateTime), @p54='?' (DbType = Int32), @p55='?' (DbType = Int32), @p56='?' (DbType = Int32), @p57='?' (Size = 100), @p58='?' (Size = 50), @p59='?' (DbType = Boolean), @p60='?' (Size = 50), @p61='?' (Size = 4000), @p62='?' (Size = 20), @p63='?' (DbType = DateTime), @p64='?' (Size = 50), @p65='?' (Size = 50), @p66='?' (DbType = DateTime), @p67='?' (DbType = Int32), @p68='?' (DbType = Int32), @p69='?' (DbType = Int32), @p70='?' (Size = 100), @p71='?' (Size = 50), @p72='?' (DbType = Boolean), @p73='?' (Size = 50), @p74='?' (Size = 4000), @p75='?' (Size = 20), @p76='?' (DbType = DateTime), @p77='?' (Size = 50), @p78='?' (Size = 50), @p79='?' (DbType = DateTime), @p80='?' (DbType = Int32), @p81='?' (DbType = Int32), @p82='?' (DbType = Int32), @p83='?' (Size = 100), @p84='?' (Size = 50), @p85='?' (DbType = Boolean), @p86='?' (Size = 50), @p87='?' (Size = 4000), @p88='?' (Size = 20), @p89='?' (DbType = DateTime), @p90='?' (Size = 50), @p91='?' (Size = 50), @p92='?' (DbType = DateTime), @p93='?' (DbType = Int32), @p94='?' (DbType = Int32), @p95='?' (DbType = Int32), @p96='?' (Size = 100), @p97='?' (Size = 50), @p98='?' (DbType = Boolean), @p99='?' (Size = 50), @p100='?' (Size = 4000), @p101='?' (Size = 20), @p102='?' (DbType = DateTime), @p103='?' (Size = 50)], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO `Users` (`BadgeCode`, `CreatedAt`, `CurrentWorkScheduleId`, `DefaultSiteId`, `DepartmentId`, `Email`, `FirstName`, `IsActive`, `LastName`, `PasswordHash`, `Role`, `UpdatedAt`, `Username`)
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9, @p10, @p11, @p12);
+SELECT `Id`
+FROM `Users`
+WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+
+INSERT INTO `Users` (`BadgeCode`, `CreatedAt`, `CurrentWorkScheduleId`, `DefaultSiteId`, `DepartmentId`, `Email`, `FirstName`, `IsActive`, `LastName`, `PasswordHash`, `Role`, `UpdatedAt`, `Username`)
+VALUES (@p13, @p14, @p15, @p16, @p17, @p18, @p19, @p20, @p21, @p22, @p23, @p24, @p25);
+SELECT `Id`
+FROM `Users`
+WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+
+INSERT INTO `Users` (`BadgeCode`, `CreatedAt`, `CurrentWorkScheduleId`, `DefaultSiteId`, `DepartmentId`, `Email`, `FirstName`, `IsActive`, `LastName`, `PasswordHash`, `Role`, `UpdatedAt`, `Username`)
+VALUES (@p26, @p27, @p28, @p29, @p30, @p31, @p32, @p33, @p34, @p35, @p36, @p37, @p38);
+SELECT `Id`
+FROM `Users`
+WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+
+INSERT INTO `Users` (`BadgeCode`, `CreatedAt`, `CurrentWorkScheduleId`, `DefaultSiteId`, `DepartmentId`, `Email`, `FirstName`, `IsActive`, `LastName`, `PasswordHash`, `Role`, `UpdatedAt`, `Username`)
+VALUES (@p39, @p40, @p41, @p42, @p43, @p44, @p45, @p46, @p47, @p48, @p49, @p50, @p51);
+SELECT `Id`
+FROM `Users`
+WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+
+INSERT INTO `Users` (`BadgeCode`, `CreatedAt`, `CurrentWorkScheduleId`, `DefaultSiteId`, `DepartmentId`, `Email`, `FirstName`, `IsActive`, `LastName`, `PasswordHash`, `Role`, `UpdatedAt`, `Username`)
+VALUES (@p52, @p53, @p54, @p55, @p56, @p57, @p58, @p59, @p60, @p61, @p62, @p63, @p64);
+SELECT `Id`
+FROM `Users`
+WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+
+INSERT INTO `Users` (`BadgeCode`, `CreatedAt`, `CurrentWorkScheduleId`, `DefaultSiteId`, `DepartmentId`, `Email`, `FirstName`, `IsActive`, `LastName`, `PasswordHash`, `Role`, `UpdatedAt`, `Username`)
+VALUES (@p65, @p66, @p67, @p68, @p69, @p70, @p71, @p72, @p73, @p74, @p75, @p76, @p77);
+SELECT `Id`
+FROM `Users`
+WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+
+INSERT INTO `Users` (`BadgeCode`, `CreatedAt`, `CurrentWorkScheduleId`, `DefaultSiteId`, `DepartmentId`, `Email`, `FirstName`, `IsActive`, `LastName`, `PasswordHash`, `Role`, `UpdatedAt`, `Username`)
+VALUES (@p78, @p79, @p80, @p81, @p82, @p83, @p84, @p85, @p86, @p87, @p88, @p89, @p90);
+SELECT `Id`
+FROM `Users`
+WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+
+INSERT INTO `Users` (`BadgeCode`, `CreatedAt`, `CurrentWorkScheduleId`, `DefaultSiteId`, `DepartmentId`, `Email`, `FirstName`, `IsActive`, `LastName`, `PasswordHash`, `Role`, `UpdatedAt`, `Username`)
+VALUES (@p91, @p92, @p93, @p94, @p95, @p96, @p97, @p98, @p99, @p100, @p101, @p102, @p103);
+SELECT `Id`
+FROM `Users`
+WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+2025-10-28 17:30:09.632 +01:00 [INF] Created 8 additional users
+2025-10-28 17:30:09.636 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM `HRSettings` AS `h`)
+2025-10-28 17:30:09.652 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[@p0='?' (DbType = Int32), @p1='?' (DbType = DateTime), @p2='?' (DbType = Int32), @p3='?' (DbType = Boolean), @p4='?' (Size = 4000), @p5='?' (DbType = Int32), @p6='?' (DbType = DateTime), @p7='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO `HRSettings` (`BreakMinutes`, `CreatedAt`, `DailyWorkHours`, `IsEnabled`, `OvertimeCalculationMode`, `OvertimeThresholdMinutes`, `UpdatedAt`, `WeeklyWorkHours`)
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7);
+SELECT `Id`
+FROM `HRSettings`
+WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+2025-10-28 17:30:09.657 +01:00 [INF] Created HR Settings
+2025-10-28 17:30:09.661 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM `WorkSchedules` AS `w`)
+2025-10-28 17:30:09.667 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT `u`.`Id`, `u`.`BadgeCode`, `u`.`CreatedAt`, `u`.`CurrentWorkScheduleId`, `u`.`DefaultSiteId`, `u`.`DepartmentId`, `u`.`Email`, `u`.`FirstName`, `u`.`IsActive`, `u`.`LastName`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UpdatedAt`, `u`.`Username`
+FROM `Users` AS `u`
+2025-10-28 17:30:09.692 +01:00 [INF] Executed DbCommand (2ms) [Parameters=[@p0='?' (DbType = DateTime), @p1='?' (DbType = DateTime), @p2='?' (DbType = Boolean), @p3='?' (Size = 4000), @p4='?' (DbType = Int32), @p5='?' (DbType = Decimal)], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO `WorkSchedules` (`EffectiveFrom`, `EffectiveTo`, `IsActive`, `Name`, `UserId`, `WeeklyHours`)
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5);
+SELECT `Id`
+FROM `WorkSchedules`
+WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+2025-10-28 17:30:09.721 +01:00 [INF] Executed DbCommand (2ms) [Parameters=[@p0='?' (DbType = Time), @p1='?' (DbType = Time), @p2='?' (DbType = Int32), @p3='?' (DbType = Time), @p4='?' (DbType = Decimal), @p5='?' (DbType = Boolean), @p6='?' (DbType = Time), @p7='?' (DbType = Int32), @p8='?' (DbType = Time), @p9='?' (DbType = Time), @p10='?' (DbType = Int32), @p11='?' (DbType = Time), @p12='?' (DbType = Decimal), @p13='?' (DbType = Boolean), @p14='?' (DbType = Time), @p15='?' (DbType = Int32), @p16='?' (DbType = Time), @p17='?' (DbType = Time), @p18='?' (DbType = Int32), @p19='?' (DbType = Time), @p20='?' (DbType = Decimal), @p21='?' (DbType = Boolean), @p22='?' (DbType = Time), @p23='?' (DbType = Int32), @p24='?' (DbType = Time), @p25='?' (DbType = Time), @p26='?' (DbType = Int32), @p27='?' (DbType = Time), @p28='?' (DbType = Decimal), @p29='?' (DbType = Boolean), @p30='?' (DbType = Time), @p31='?' (DbType = Int32), @p32='?' (DbType = Time), @p33='?' (DbType = Time), @p34='?' (DbType = Int32), @p35='?' (DbType = Time), @p36='?' (DbType = Decimal), @p37='?' (DbType = Boolean), @p38='?' (DbType = Time), @p39='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO `WorkScheduleRules` (`BreakEnd`, `BreakStart`, `DayOfWeek`, `EndTime`, `ExpectedHours`, `IsWorkingDay`, `StartTime`, `WorkScheduleId`)
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7);
+SELECT `Id`
+FROM `WorkScheduleRules`
+WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+
+INSERT INTO `WorkScheduleRules` (`BreakEnd`, `BreakStart`, `DayOfWeek`, `EndTime`, `ExpectedHours`, `IsWorkingDay`, `StartTime`, `WorkScheduleId`)
+VALUES (@p8, @p9, @p10, @p11, @p12, @p13, @p14, @p15);
+SELECT `Id`
+FROM `WorkScheduleRules`
+WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+
+INSERT INTO `WorkScheduleRules` (`BreakEnd`, `BreakStart`, `DayOfWeek`, `EndTime`, `ExpectedHours`, `IsWorkingDay`, `StartTime`, `WorkScheduleId`)
+VALUES (@p16, @p17, @p18, @p19, @p20, @p21, @p22, @p23);
+SELECT `Id`
+FROM `WorkScheduleRules`
+WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+
+INSERT INTO `WorkScheduleRules` (`BreakEnd`, `BreakStart`, `DayOfWeek`, `EndTime`, `ExpectedHours`, `IsWorkingDay`, `StartTime`, `WorkScheduleId`)
+VALUES (@p24, @p25, @p26, @p27, @p28, @p29, @p30, @p31);
+SELECT `Id`
+FROM `WorkScheduleRules`
+WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+
+INSERT INTO `WorkScheduleRules` (`BreakEnd`, `BreakStart`, `DayOfWeek`, `EndTime`, `ExpectedHours`, `IsWorkingDay`, `StartTime`, `WorkScheduleId`)
+VALUES (@p32, @p33, @p34, @p35, @p36, @p37, @p38, @p39);
+SELECT `Id`
+FROM `WorkScheduleRules`
+WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+2025-10-28 17:30:09.732 +01:00 [INF] Executed DbCommand (4ms) [Parameters=[@p0='?' (DbType = DateTime), @p1='?' (DbType = DateTime), @p2='?' (DbType = Boolean), @p3='?' (Size = 4000), @p4='?' (DbType = Int32), @p5='?' (DbType = Decimal)], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO `WorkSchedules` (`EffectiveFrom`, `EffectiveTo`, `IsActive`, `Name`, `UserId`, `WeeklyHours`)
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5);
+SELECT `Id`
+FROM `WorkSchedules`
+WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+2025-10-28 17:30:09.739 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[@p0='?' (DbType = Time), @p1='?' (DbType = Time), @p2='?' (DbType = Int32), @p3='?' (DbType = Time), @p4='?' (DbType = Decimal), @p5='?' (DbType = Boolean), @p6='?' (DbType = Time), @p7='?' (DbType = Int32), @p8='?' (DbType = Time), @p9='?' (DbType = Time), @p10='?' (DbType = Int32), @p11='?' (DbType = Time), @p12='?' (DbType = Decimal), @p13='?' (DbType = Boolean), @p14='?' (DbType = Time), @p15='?' (DbType = Int32), @p16='?' (DbType = Time), @p17='?' (DbType = Time), @p18='?' (DbType = Int32), @p19='?' (DbType = Time), @p20='?' (DbType = Decimal), @p21='?' (DbType = Boolean), @p22='?' (DbType = Time), @p23='?' (DbType = Int32), @p24='?' (DbType = Time), @p25='?' (DbType = Time), @p26='?' (DbType = Int32), @p27='?' (DbType = Time), @p28='?' (DbType = Decimal), @p29='?' (DbType = Boolean), @p30='?' (DbType = Time), @p31='?' (DbType = Int32), @p32='?' (DbType = Time), @p33='?' (DbType = Time), @p34='?' (DbType = Int32), @p35='?' (DbType = Time), @p36='?' (DbType = Decimal), @p37='?' (DbType = Boolean), @p38='?' (DbType = Time), @p39='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO `WorkScheduleRules` (`BreakEnd`, `BreakStart`, `DayOfWeek`, `EndTime`, `ExpectedHours`, `IsWorkingDay`, `StartTime`, `WorkScheduleId`)
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7);
+SELECT `Id`
+FROM `WorkScheduleRules`
+WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+
+INSERT INTO `WorkScheduleRules` (`BreakEnd`, `BreakStart`, `DayOfWeek`, `EndTime`, `ExpectedHours`, `IsWorkingDay`, `StartTime`, `WorkScheduleId`)
+VALUES (@p8, @p9, @p10, @p11, @p12, @p13, @p14, @p15);
+SELECT `Id`
+FROM `WorkScheduleRules`
+WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+
+INSERT INTO `WorkScheduleRules` (`BreakEnd`, `BreakStart`, `DayOfWeek`, `EndTime`, `ExpectedHours`, `IsWorkingDay`, `StartTime`, `WorkScheduleId`)
+VALUES (@p16, @p17, @p18, @p19, @p20, @p21, @p22, @p23);
+SELECT `Id`
+FROM `WorkScheduleRules`
+WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+
+INSERT INTO `WorkScheduleRules` (`BreakEnd`, `BreakStart`, `DayOfWeek`, `EndTime`, `ExpectedHours`, `IsWorkingDay`, `StartTime`, `WorkScheduleId`)
+VALUES (@p24, @p25, @p26, @p27, @p28, @p29, @p30, @p31);
+SELECT `Id`
+FROM `WorkScheduleRules`
+WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+
+INSERT INTO `WorkScheduleRules` (`BreakEnd`, `BreakStart`, `DayOfWeek`, `EndTime`, `ExpectedHours`, `IsWorkingDay`, `StartTime`, `WorkScheduleId`)
+VALUES (@p32, @p33, @p34, @p35, @p36, @p37, @p38, @p39);
+SELECT `Id`
+FROM `WorkScheduleRules`
+WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+2025-10-28 17:30:09.747 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[@p0='?' (DbType = DateTime), @p1='?' (DbType = DateTime), @p2='?' (DbType = Boolean), @p3='?' (Size = 4000), @p4='?' (DbType = Int32), @p5='?' (DbType = Decimal)], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO `WorkSchedules` (`EffectiveFrom`, `EffectiveTo`, `IsActive`, `Name`, `UserId`, `WeeklyHours`)
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5);
+SELECT `Id`
+FROM `WorkSchedules`
+WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+2025-10-28 17:30:09.754 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[@p0='?' (DbType = Time), @p1='?' (DbType = Time), @p2='?' (DbType = Int32), @p3='?' (DbType = Time), @p4='?' (DbType = Decimal), @p5='?' (DbType = Boolean), @p6='?' (DbType = Time), @p7='?' (DbType = Int32), @p8='?' (DbType = Time), @p9='?' (DbType = Time), @p10='?' (DbType = Int32), @p11='?' (DbType = Time), @p12='?' (DbType = Decimal), @p13='?' (DbType = Boolean), @p14='?' (DbType = Time), @p15='?' (DbType = Int32), @p16='?' (DbType = Time), @p17='?' (DbType = Time), @p18='?' (DbType = Int32), @p19='?' (DbType = Time), @p20='?' (DbType = Decimal), @p21='?' (DbType = Boolean), @p22='?' (DbType = Time), @p23='?' (DbType = Int32), @p24='?' (DbType = Time), @p25='?' (DbType = Time), @p26='?' (DbType = Int32), @p27='?' (DbType = Time), @p28='?' (DbType = Decimal), @p29='?' (DbType = Boolean), @p30='?' (DbType = Time), @p31='?' (DbType = Int32), @p32='?' (DbType = Time), @p33='?' (DbType = Time), @p34='?' (DbType = Int32), @p35='?' (DbType = Time), @p36='?' (DbType = Decimal), @p37='?' (DbType = Boolean), @p38='?' (DbType = Time), @p39='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO `WorkScheduleRules` (`BreakEnd`, `BreakStart`, `DayOfWeek`, `EndTime`, `ExpectedHours`, `IsWorkingDay`, `StartTime`, `WorkScheduleId`)
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7);
+SELECT `Id`
+FROM `WorkScheduleRules`
+WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+
+INSERT INTO `WorkScheduleRules` (`BreakEnd`, `BreakStart`, `DayOfWeek`, `EndTime`, `ExpectedHours`, `IsWorkingDay`, `StartTime`, `WorkScheduleId`)
+VALUES (@p8, @p9, @p10, @p11, @p12, @p13, @p14, @p15);
+SELECT `Id`
+FROM `WorkScheduleRules`
+WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+
+INSERT INTO `WorkScheduleRules` (`BreakEnd`, `BreakStart`, `DayOfWeek`, `EndTime`, `ExpectedHours`, `IsWorkingDay`, `StartTime`, `WorkScheduleId`)
+VALUES (@p16, @p17, @p18, @p19, @p20, @p21, @p22, @p23);
+SELECT `Id`
+FROM `WorkScheduleRules`
+WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+
+INSERT INTO `WorkScheduleRules` (`BreakEnd`, `BreakStart`, `DayOfWeek`, `EndTime`, `ExpectedHours`, `IsWorkingDay`, `StartTime`, `WorkScheduleId`)
+VALUES (@p24, @p25, @p26, @p27, @p28, @p29, @p30, @p31);
+SELECT `Id`
+FROM `WorkScheduleRules`
+WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+
+INSERT INTO `WorkScheduleRules` (`BreakEnd`, `BreakStart`, `DayOfWeek`, `EndTime`, `ExpectedHours`, `IsWorkingDay`, `StartTime`, `WorkScheduleId`)
+VALUES (@p32, @p33, @p34, @p35, @p36, @p37, @p38, @p39);
+SELECT `Id`
+FROM `WorkScheduleRules`
+WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+2025-10-28 17:30:09.760 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[@p0='?' (DbType = DateTime), @p1='?' (DbType = DateTime), @p2='?' (DbType = Boolean), @p3='?' (Size = 4000), @p4='?' (DbType = Int32), @p5='?' (DbType = Decimal)], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO `WorkSchedules` (`EffectiveFrom`, `EffectiveTo`, `IsActive`, `Name`, `UserId`, `WeeklyHours`)
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5);
+SELECT `Id`
+FROM `WorkSchedules`
+WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+2025-10-28 17:30:09.768 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[@p0='?' (DbType = Time), @p1='?' (DbType = Time), @p2='?' (DbType = Int32), @p3='?' (DbType = Time), @p4='?' (DbType = Decimal), @p5='?' (DbType = Boolean), @p6='?' (DbType = Time), @p7='?' (DbType = Int32), @p8='?' (DbType = Time), @p9='?' (DbType = Time), @p10='?' (DbType = Int32), @p11='?' (DbType = Time), @p12='?' (DbType = Decimal), @p13='?' (DbType = Boolean), @p14='?' (DbType = Time), @p15='?' (DbType = Int32), @p16='?' (DbType = Time), @p17='?' (DbType = Time), @p18='?' (DbType = Int32), @p19='?' (DbType = Time), @p20='?' (DbType = Decimal), @p21='?' (DbType = Boolean), @p22='?' (DbType = Time), @p23='?' (DbType = Int32), @p24='?' (DbType = Time), @p25='?' (DbType = Time), @p26='?' (DbType = Int32), @p27='?' (DbType = Time), @p28='?' (DbType = Decimal), @p29='?' (DbType = Boolean), @p30='?' (DbType = Time), @p31='?' (DbType = Int32), @p32='?' (DbType = Time), @p33='?' (DbType = Time), @p34='?' (DbType = Int32), @p35='?' (DbType = Time), @p36='?' (DbType = Decimal), @p37='?' (DbType = Boolean), @p38='?' (DbType = Time), @p39='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO `WorkScheduleRules` (`BreakEnd`, `BreakStart`, `DayOfWeek`, `EndTime`, `ExpectedHours`, `IsWorkingDay`, `StartTime`, `WorkScheduleId`)
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7);
+SELECT `Id`
+FROM `WorkScheduleRules`
+WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+
+INSERT INTO `WorkScheduleRules` (`BreakEnd`, `BreakStart`, `DayOfWeek`, `EndTime`, `ExpectedHours`, `IsWorkingDay`, `StartTime`, `WorkScheduleId`)
+VALUES (@p8, @p9, @p10, @p11, @p12, @p13, @p14, @p15);
+SELECT `Id`
+FROM `WorkScheduleRules`
+WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+
+INSERT INTO `WorkScheduleRules` (`BreakEnd`, `BreakStart`, `DayOfWeek`, `EndTime`, `ExpectedHours`, `IsWorkingDay`, `StartTime`, `WorkScheduleId`)
+VALUES (@p16, @p17, @p18, @p19, @p20, @p21, @p22, @p23);
+SELECT `Id`
+FROM `WorkScheduleRules`
+WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+
+INSERT INTO `WorkScheduleRules` (`BreakEnd`, `BreakStart`, `DayOfWeek`, `EndTime`, `ExpectedHours`, `IsWorkingDay`, `StartTime`, `WorkScheduleId`)
+VALUES (@p24, @p25, @p26, @p27, @p28, @p29, @p30, @p31);
+SELECT `Id`
+FROM `WorkScheduleRules`
+WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+
+INSERT INTO `WorkScheduleRules` (`BreakEnd`, `BreakStart`, `DayOfWeek`, `EndTime`, `ExpectedHours`, `IsWorkingDay`, `StartTime`, `WorkScheduleId`)
+VALUES (@p32, @p33, @p34, @p35, @p36, @p37, @p38, @p39);
+SELECT `Id`
+FROM `WorkScheduleRules`
+WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+2025-10-28 17:30:09.776 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[@p0='?' (DbType = DateTime), @p1='?' (DbType = DateTime), @p2='?' (DbType = Boolean), @p3='?' (Size = 4000), @p4='?' (DbType = Int32), @p5='?' (DbType = Decimal)], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO `WorkSchedules` (`EffectiveFrom`, `EffectiveTo`, `IsActive`, `Name`, `UserId`, `WeeklyHours`)
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5);
+SELECT `Id`
+FROM `WorkSchedules`
+WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+2025-10-28 17:30:09.783 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[@p0='?' (DbType = Time), @p1='?' (DbType = Time), @p2='?' (DbType = Int32), @p3='?' (DbType = Time), @p4='?' (DbType = Decimal), @p5='?' (DbType = Boolean), @p6='?' (DbType = Time), @p7='?' (DbType = Int32), @p8='?' (DbType = Time), @p9='?' (DbType = Time), @p10='?' (DbType = Int32), @p11='?' (DbType = Time), @p12='?' (DbType = Decimal), @p13='?' (DbType = Boolean), @p14='?' (DbType = Time), @p15='?' (DbType = Int32), @p16='?' (DbType = Time), @p17='?' (DbType = Time), @p18='?' (DbType = Int32), @p19='?' (DbType = Time), @p20='?' (DbType = Decimal), @p21='?' (DbType = Boolean), @p22='?' (DbType = Time), @p23='?' (DbType = Int32), @p24='?' (DbType = Time), @p25='?' (DbType = Time), @p26='?' (DbType = Int32), @p27='?' (DbType = Time), @p28='?' (DbType = Decimal), @p29='?' (DbType = Boolean), @p30='?' (DbType = Time), @p31='?' (DbType = Int32), @p32='?' (DbType = Time), @p33='?' (DbType = Time), @p34='?' (DbType = Int32), @p35='?' (DbType = Time), @p36='?' (DbType = Decimal), @p37='?' (DbType = Boolean), @p38='?' (DbType = Time), @p39='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO `WorkScheduleRules` (`BreakEnd`, `BreakStart`, `DayOfWeek`, `EndTime`, `ExpectedHours`, `IsWorkingDay`, `StartTime`, `WorkScheduleId`)
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7);
+SELECT `Id`
+FROM `WorkScheduleRules`
+WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+
+INSERT INTO `WorkScheduleRules` (`BreakEnd`, `BreakStart`, `DayOfWeek`, `EndTime`, `ExpectedHours`, `IsWorkingDay`, `StartTime`, `WorkScheduleId`)
+VALUES (@p8, @p9, @p10, @p11, @p12, @p13, @p14, @p15);
+SELECT `Id`
+FROM `WorkScheduleRules`
+WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+
+INSERT INTO `WorkScheduleRules` (`BreakEnd`, `BreakStart`, `DayOfWeek`, `EndTime`, `ExpectedHours`, `IsWorkingDay`, `StartTime`, `WorkScheduleId`)
+VALUES (@p16, @p17, @p18, @p19, @p20, @p21, @p22, @p23);
+SELECT `Id`
+FROM `WorkScheduleRules`
+WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+
+INSERT INTO `WorkScheduleRules` (`BreakEnd`, `BreakStart`, `DayOfWeek`, `EndTime`, `ExpectedHours`, `IsWorkingDay`, `StartTime`, `WorkScheduleId`)
+VALUES (@p24, @p25, @p26, @p27, @p28, @p29, @p30, @p31);
+SELECT `Id`
+FROM `WorkScheduleRules`
+WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+
+INSERT INTO `WorkScheduleRules` (`BreakEnd`, `BreakStart`, `DayOfWeek`, `EndTime`, `ExpectedHours`, `IsWorkingDay`, `StartTime`, `WorkScheduleId`)
+VALUES (@p32, @p33, @p34, @p35, @p36, @p37, @p38, @p39);
+SELECT `Id`
+FROM `WorkScheduleRules`
+WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+2025-10-28 17:30:09.790 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[@p0='?' (DbType = DateTime), @p1='?' (DbType = DateTime), @p2='?' (DbType = Boolean), @p3='?' (Size = 4000), @p4='?' (DbType = Int32), @p5='?' (DbType = Decimal)], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO `WorkSchedules` (`EffectiveFrom`, `EffectiveTo`, `IsActive`, `Name`, `UserId`, `WeeklyHours`)
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5);
+SELECT `Id`
+FROM `WorkSchedules`
+WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+2025-10-28 17:30:09.797 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[@p0='?' (DbType = Time), @p1='?' (DbType = Time), @p2='?' (DbType = Int32), @p3='?' (DbType = Time), @p4='?' (DbType = Decimal), @p5='?' (DbType = Boolean), @p6='?' (DbType = Time), @p7='?' (DbType = Int32), @p8='?' (DbType = Time), @p9='?' (DbType = Time), @p10='?' (DbType = Int32), @p11='?' (DbType = Time), @p12='?' (DbType = Decimal), @p13='?' (DbType = Boolean), @p14='?' (DbType = Time), @p15='?' (DbType = Int32), @p16='?' (DbType = Time), @p17='?' (DbType = Time), @p18='?' (DbType = Int32), @p19='?' (DbType = Time), @p20='?' (DbType = Decimal), @p21='?' (DbType = Boolean), @p22='?' (DbType = Time), @p23='?' (DbType = Int32), @p24='?' (DbType = Time), @p25='?' (DbType = Time), @p26='?' (DbType = Int32), @p27='?' (DbType = Time), @p28='?' (DbType = Decimal), @p29='?' (DbType = Boolean), @p30='?' (DbType = Time), @p31='?' (DbType = Int32), @p32='?' (DbType = Time), @p33='?' (DbType = Time), @p34='?' (DbType = Int32), @p35='?' (DbType = Time), @p36='?' (DbType = Decimal), @p37='?' (DbType = Boolean), @p38='?' (DbType = Time), @p39='?' (DbType = Int32), @p40='?' (DbType = Time), @p41='?' (DbType = Time), @p42='?' (DbType = Int32), @p43='?' (DbType = Time), @p44='?' (DbType = Decimal), @p45='?' (DbType = Boolean), @p46='?' (DbType = Time), @p47='?' (DbType = Int32), @p48='?' (DbType = Time), @p49='?' (DbType = Time), @p50='?' (DbType = Int32), @p51='?' (DbType = Time), @p52='?' (DbType = Decimal), @p53='?' (DbType = Boolean), @p54='?' (DbType = Time), @p55='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO `WorkScheduleRules` (`BreakEnd`, `BreakStart`, `DayOfWeek`, `EndTime`, `ExpectedHours`, `IsWorkingDay`, `StartTime`, `WorkScheduleId`)
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7);
+SELECT `Id`
+FROM `WorkScheduleRules`
+WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+
+INSERT INTO `WorkScheduleRules` (`BreakEnd`, `BreakStart`, `DayOfWeek`, `EndTime`, `ExpectedHours`, `IsWorkingDay`, `StartTime`, `WorkScheduleId`)
+VALUES (@p8, @p9, @p10, @p11, @p12, @p13, @p14, @p15);
+SELECT `Id`
+FROM `WorkScheduleRules`
+WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+
+INSERT INTO `WorkScheduleRules` (`BreakEnd`, `BreakStart`, `DayOfWeek`, `EndTime`, `ExpectedHours`, `IsWorkingDay`, `StartTime`, `WorkScheduleId`)
+VALUES (@p16, @p17, @p18, @p19, @p20, @p21, @p22, @p23);
+SELECT `Id`
+FROM `WorkScheduleRules`
+WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+
+INSERT INTO `WorkScheduleRules` (`BreakEnd`, `BreakStart`, `DayOfWeek`, `EndTime`, `ExpectedHours`, `IsWorkingDay`, `StartTime`, `WorkScheduleId`)
+VALUES (@p24, @p25, @p26, @p27, @p28, @p29, @p30, @p31);
+SELECT `Id`
+FROM `WorkScheduleRules`
+WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+
+INSERT INTO `WorkScheduleRules` (`BreakEnd`, `BreakStart`, `DayOfWeek`, `EndTime`, `ExpectedHours`, `IsWorkingDay`, `StartTime`, `WorkScheduleId`)
+VALUES (@p32, @p33, @p34, @p35, @p36, @p37, @p38, @p39);
+SELECT `Id`
+FROM `WorkScheduleRules`
+WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+
+INSERT INTO `WorkScheduleRules` (`BreakEnd`, `BreakStart`, `DayOfWeek`, `EndTime`, `ExpectedHours`, `IsWorkingDay`, `StartTime`, `WorkScheduleId`)
+VALUES (@p40, @p41, @p42, @p43, @p44, @p45, @p46, @p47);
+SELECT `Id`
+FROM `WorkScheduleRules`
+WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+
+INSERT INTO `WorkScheduleRules` (`BreakEnd`, `BreakStart`, `DayOfWeek`, `EndTime`, `ExpectedHours`, `IsWorkingDay`, `StartTime`, `WorkScheduleId`)
+VALUES (@p48, @p49, @p50, @p51, @p52, @p53, @p54, @p55);
+SELECT `Id`
+FROM `WorkScheduleRules`
+WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+2025-10-28 17:30:09.804 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[@p0='?' (DbType = DateTime), @p1='?' (DbType = DateTime), @p2='?' (DbType = Boolean), @p3='?' (Size = 4000), @p4='?' (DbType = Int32), @p5='?' (DbType = Decimal)], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO `WorkSchedules` (`EffectiveFrom`, `EffectiveTo`, `IsActive`, `Name`, `UserId`, `WeeklyHours`)
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5);
+SELECT `Id`
+FROM `WorkSchedules`
+WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+2025-10-28 17:30:09.816 +01:00 [INF] Executed DbCommand (6ms) [Parameters=[@p0='?' (DbType = Time), @p1='?' (DbType = Time), @p2='?' (DbType = Int32), @p3='?' (DbType = Time), @p4='?' (DbType = Decimal), @p5='?' (DbType = Boolean), @p6='?' (DbType = Time), @p7='?' (DbType = Int32), @p8='?' (DbType = Time), @p9='?' (DbType = Time), @p10='?' (DbType = Int32), @p11='?' (DbType = Time), @p12='?' (DbType = Decimal), @p13='?' (DbType = Boolean), @p14='?' (DbType = Time), @p15='?' (DbType = Int32), @p16='?' (DbType = Time), @p17='?' (DbType = Time), @p18='?' (DbType = Int32), @p19='?' (DbType = Time), @p20='?' (DbType = Decimal), @p21='?' (DbType = Boolean), @p22='?' (DbType = Time), @p23='?' (DbType = Int32), @p24='?' (DbType = Time), @p25='?' (DbType = Time), @p26='?' (DbType = Int32), @p27='?' (DbType = Time), @p28='?' (DbType = Decimal), @p29='?' (DbType = Boolean), @p30='?' (DbType = Time), @p31='?' (DbType = Int32), @p32='?' (DbType = Time), @p33='?' (DbType = Time), @p34='?' (DbType = Int32), @p35='?' (DbType = Time), @p36='?' (DbType = Decimal), @p37='?' (DbType = Boolean), @p38='?' (DbType = Time), @p39='?' (DbType = Int32), @p40='?' (DbType = Time), @p41='?' (DbType = Time), @p42='?' (DbType = Int32), @p43='?' (DbType = Time), @p44='?' (DbType = Decimal), @p45='?' (DbType = Boolean), @p46='?' (DbType = Time), @p47='?' (DbType = Int32), @p48='?' (DbType = Time), @p49='?' (DbType = Time), @p50='?' (DbType = Int32), @p51='?' (DbType = Time), @p52='?' (DbType = Decimal), @p53='?' (DbType = Boolean), @p54='?' (DbType = Time), @p55='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO `WorkScheduleRules` (`BreakEnd`, `BreakStart`, `DayOfWeek`, `EndTime`, `ExpectedHours`, `IsWorkingDay`, `StartTime`, `WorkScheduleId`)
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7);
+SELECT `Id`
+FROM `WorkScheduleRules`
+WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+
+INSERT INTO `WorkScheduleRules` (`BreakEnd`, `BreakStart`, `DayOfWeek`, `EndTime`, `ExpectedHours`, `IsWorkingDay`, `StartTime`, `WorkScheduleId`)
+VALUES (@p8, @p9, @p10, @p11, @p12, @p13, @p14, @p15);
+SELECT `Id`
+FROM `WorkScheduleRules`
+WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+
+INSERT INTO `WorkScheduleRules` (`BreakEnd`, `BreakStart`, `DayOfWeek`, `EndTime`, `ExpectedHours`, `IsWorkingDay`, `StartTime`, `WorkScheduleId`)
+VALUES (@p16, @p17, @p18, @p19, @p20, @p21, @p22, @p23);
+SELECT `Id`
+FROM `WorkScheduleRules`
+WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+
+INSERT INTO `WorkScheduleRules` (`BreakEnd`, `BreakStart`, `DayOfWeek`, `EndTime`, `ExpectedHours`, `IsWorkingDay`, `StartTime`, `WorkScheduleId`)
+VALUES (@p24, @p25, @p26, @p27, @p28, @p29, @p30, @p31);
+SELECT `Id`
+FROM `WorkScheduleRules`
+WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+
+INSERT INTO `WorkScheduleRules` (`BreakEnd`, `BreakStart`, `DayOfWeek`, `EndTime`, `ExpectedHours`, `IsWorkingDay`, `StartTime`, `WorkScheduleId`)
+VALUES (@p32, @p33, @p34, @p35, @p36, @p37, @p38, @p39);
+SELECT `Id`
+FROM `WorkScheduleRules`
+WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+
+INSERT INTO `WorkScheduleRules` (`BreakEnd`, `BreakStart`, `DayOfWeek`, `EndTime`, `ExpectedHours`, `IsWorkingDay`, `StartTime`, `WorkScheduleId`)
+VALUES (@p40, @p41, @p42, @p43, @p44, @p45, @p46, @p47);
+SELECT `Id`
+FROM `WorkScheduleRules`
+WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+
+INSERT INTO `WorkScheduleRules` (`BreakEnd`, `BreakStart`, `DayOfWeek`, `EndTime`, `ExpectedHours`, `IsWorkingDay`, `StartTime`, `WorkScheduleId`)
+VALUES (@p48, @p49, @p50, @p51, @p52, @p53, @p54, @p55);
+SELECT `Id`
+FROM `WorkScheduleRules`
+WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+2025-10-28 17:30:09.824 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[@p0='?' (DbType = DateTime), @p1='?' (DbType = DateTime), @p2='?' (DbType = Boolean), @p3='?' (Size = 4000), @p4='?' (DbType = Int32), @p5='?' (DbType = Decimal)], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO `WorkSchedules` (`EffectiveFrom`, `EffectiveTo`, `IsActive`, `Name`, `UserId`, `WeeklyHours`)
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5);
+SELECT `Id`
+FROM `WorkSchedules`
+WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+2025-10-28 17:30:09.831 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[@p0='?' (DbType = Time), @p1='?' (DbType = Time), @p2='?' (DbType = Int32), @p3='?' (DbType = Time), @p4='?' (DbType = Decimal), @p5='?' (DbType = Boolean), @p6='?' (DbType = Time), @p7='?' (DbType = Int32), @p8='?' (DbType = Time), @p9='?' (DbType = Time), @p10='?' (DbType = Int32), @p11='?' (DbType = Time), @p12='?' (DbType = Decimal), @p13='?' (DbType = Boolean), @p14='?' (DbType = Time), @p15='?' (DbType = Int32), @p16='?' (DbType = Time), @p17='?' (DbType = Time), @p18='?' (DbType = Int32), @p19='?' (DbType = Time), @p20='?' (DbType = Decimal), @p21='?' (DbType = Boolean), @p22='?' (DbType = Time), @p23='?' (DbType = Int32), @p24='?' (DbType = Time), @p25='?' (DbType = Time), @p26='?' (DbType = Int32), @p27='?' (DbType = Time), @p28='?' (DbType = Decimal), @p29='?' (DbType = Boolean), @p30='?' (DbType = Time), @p31='?' (DbType = Int32), @p32='?' (DbType = Time), @p33='?' (DbType = Time), @p34='?' (DbType = Int32), @p35='?' (DbType = Time), @p36='?' (DbType = Decimal), @p37='?' (DbType = Boolean), @p38='?' (DbType = Time), @p39='?' (DbType = Int32), @p40='?' (DbType = Time), @p41='?' (DbType = Time), @p42='?' (DbType = Int32), @p43='?' (DbType = Time), @p44='?' (DbType = Decimal), @p45='?' (DbType = Boolean), @p46='?' (DbType = Time), @p47='?' (DbType = Int32), @p48='?' (DbType = Time), @p49='?' (DbType = Time), @p50='?' (DbType = Int32), @p51='?' (DbType = Time), @p52='?' (DbType = Decimal), @p53='?' (DbType = Boolean), @p54='?' (DbType = Time), @p55='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO `WorkScheduleRules` (`BreakEnd`, `BreakStart`, `DayOfWeek`, `EndTime`, `ExpectedHours`, `IsWorkingDay`, `StartTime`, `WorkScheduleId`)
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7);
+SELECT `Id`
+FROM `WorkScheduleRules`
+WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+
+INSERT INTO `WorkScheduleRules` (`BreakEnd`, `BreakStart`, `DayOfWeek`, `EndTime`, `ExpectedHours`, `IsWorkingDay`, `StartTime`, `WorkScheduleId`)
+VALUES (@p8, @p9, @p10, @p11, @p12, @p13, @p14, @p15);
+SELECT `Id`
+FROM `WorkScheduleRules`
+WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+
+INSERT INTO `WorkScheduleRules` (`BreakEnd`, `BreakStart`, `DayOfWeek`, `EndTime`, `ExpectedHours`, `IsWorkingDay`, `StartTime`, `WorkScheduleId`)
+VALUES (@p16, @p17, @p18, @p19, @p20, @p21, @p22, @p23);
+SELECT `Id`
+FROM `WorkScheduleRules`
+WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+
+INSERT INTO `WorkScheduleRules` (`BreakEnd`, `BreakStart`, `DayOfWeek`, `EndTime`, `ExpectedHours`, `IsWorkingDay`, `StartTime`, `WorkScheduleId`)
+VALUES (@p24, @p25, @p26, @p27, @p28, @p29, @p30, @p31);
+SELECT `Id`
+FROM `WorkScheduleRules`
+WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+
+INSERT INTO `WorkScheduleRules` (`BreakEnd`, `BreakStart`, `DayOfWeek`, `EndTime`, `ExpectedHours`, `IsWorkingDay`, `StartTime`, `WorkScheduleId`)
+VALUES (@p32, @p33, @p34, @p35, @p36, @p37, @p38, @p39);
+SELECT `Id`
+FROM `WorkScheduleRules`
+WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+
+INSERT INTO `WorkScheduleRules` (`BreakEnd`, `BreakStart`, `DayOfWeek`, `EndTime`, `ExpectedHours`, `IsWorkingDay`, `StartTime`, `WorkScheduleId`)
+VALUES (@p40, @p41, @p42, @p43, @p44, @p45, @p46, @p47);
+SELECT `Id`
+FROM `WorkScheduleRules`
+WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+
+INSERT INTO `WorkScheduleRules` (`BreakEnd`, `BreakStart`, `DayOfWeek`, `EndTime`, `ExpectedHours`, `IsWorkingDay`, `StartTime`, `WorkScheduleId`)
+VALUES (@p48, @p49, @p50, @p51, @p52, @p53, @p54, @p55);
+SELECT `Id`
+FROM `WorkScheduleRules`
+WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+2025-10-28 17:30:09.834 +01:00 [INF] Created 8 work schedules with rules
+2025-10-28 17:30:09.838 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM `Sites` AS `s`)
+2025-10-28 17:30:09.845 +01:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT `u`.`Id`, `u`.`BadgeCode`, `u`.`CreatedAt`, `u`.`CurrentWorkScheduleId`, `u`.`DefaultSiteId`, `u`.`DepartmentId`, `u`.`Email`, `u`.`FirstName`, `u`.`IsActive`, `u`.`LastName`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UpdatedAt`, `u`.`Username`
+FROM `Users` AS `u`
+WHERE `u`.`Role` = 'Manager'
+LIMIT 1
+2025-10-28 17:30:09.880 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[@p0='?' (Size = 4000), @p1='?' (Size = 4000), @p2='?' (Size = 255), @p3='?' (Size = 4000), @p4='?' (DbType = DateTime), @p5='?' (DbType = Boolean), @p6='?' (DbType = Decimal), @p7='?' (DbType = Decimal), @p8='?' (Size = 255), @p9='?' (Size = 4000), @p10='?' (Size = 4000), @p11='?' (DbType = Int32), @p12='?' (Size = 4000), @p13='?' (Size = 4000), @p14='?' (Size = 255), @p15='?' (Size = 4000), @p16='?' (DbType = DateTime), @p17='?' (DbType = Boolean), @p18='?' (DbType = Decimal), @p19='?' (DbType = Decimal), @p20='?' (Size = 255), @p21='?' (Size = 4000), @p22='?' (Size = 4000), @p23='?' (DbType = Int32), @p24='?' (Size = 4000), @p25='?' (Size = 4000), @p26='?' (Size = 255), @p27='?' (Size = 4000), @p28='?' (DbType = DateTime), @p29='?' (DbType = Boolean), @p30='?' (DbType = Decimal), @p31='?' (DbType = Decimal), @p32='?' (Size = 255), @p33='?' (Size = 4000), @p34='?' (Size = 4000), @p35='?' (DbType = Int32), @p36='?' (Size = 4000), @p37='?' (Size = 4000), @p38='?' (Size = 255), @p39='?' (Size = 4000), @p40='?' (DbType = DateTime), @p41='?' (DbType = Boolean), @p42='?' (DbType = Decimal), @p43='?' (DbType = Decimal), @p44='?' (Size = 255), @p45='?' (Size = 4000), @p46='?' (Size = 4000), @p47='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO `Sites` (`Address`, `City`, `Code`, `Country`, `CreatedAt`, `IsActive`, `Latitude`, `Longitude`, `Name`, `Notes`, `PostalCode`, `SiteManagerId`)
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9, @p10, @p11);
+SELECT `Id`
+FROM `Sites`
+WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+
+INSERT INTO `Sites` (`Address`, `City`, `Code`, `Country`, `CreatedAt`, `IsActive`, `Latitude`, `Longitude`, `Name`, `Notes`, `PostalCode`, `SiteManagerId`)
+VALUES (@p12, @p13, @p14, @p15, @p16, @p17, @p18, @p19, @p20, @p21, @p22, @p23);
+SELECT `Id`
+FROM `Sites`
+WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+
+INSERT INTO `Sites` (`Address`, `City`, `Code`, `Country`, `CreatedAt`, `IsActive`, `Latitude`, `Longitude`, `Name`, `Notes`, `PostalCode`, `SiteManagerId`)
+VALUES (@p24, @p25, @p26, @p27, @p28, @p29, @p30, @p31, @p32, @p33, @p34, @p35);
+SELECT `Id`
+FROM `Sites`
+WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+
+INSERT INTO `Sites` (`Address`, `City`, `Code`, `Country`, `CreatedAt`, `IsActive`, `Latitude`, `Longitude`, `Name`, `Notes`, `PostalCode`, `SiteManagerId`)
+VALUES (@p36, @p37, @p38, @p39, @p40, @p41, @p42, @p43, @p44, @p45, @p46, @p47);
+SELECT `Id`
+FROM `Sites`
+WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+2025-10-28 17:30:09.888 +01:00 [INF] Created 4 sites
+2025-10-28 17:30:09.892 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM `EmployeeGroups` AS `e`)
+2025-10-28 17:30:09.895 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT `u`.`Id`, `u`.`BadgeCode`, `u`.`CreatedAt`, `u`.`CurrentWorkScheduleId`, `u`.`DefaultSiteId`, `u`.`DepartmentId`, `u`.`Email`, `u`.`FirstName`, `u`.`IsActive`, `u`.`LastName`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UpdatedAt`, `u`.`Username`
+FROM `Users` AS `u`
+WHERE `u`.`Role` = 'Manager'
+LIMIT 1
+2025-10-28 17:30:09.896 +01:00 [WRN] The query uses the 'First'/'FirstOrDefault' operator without 'OrderBy' and filter operators. This may lead to unpredictable results.
+2025-10-28 17:30:09.902 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT `s`.`Id`, `s`.`Address`, `s`.`City`, `s`.`Code`, `s`.`Country`, `s`.`CreatedAt`, `s`.`IsActive`, `s`.`Latitude`, `s`.`Longitude`, `s`.`Name`, `s`.`Notes`, `s`.`PostalCode`, `s`.`SiteManagerId`
+FROM `Sites` AS `s`
+LIMIT 1
+2025-10-28 17:30:09.923 +01:00 [INF] Executed DbCommand (2ms) [Parameters=[@p0='?' (Size = 4000), @p1='?' (DbType = DateTime), @p2='?' (DbType = Int32), @p3='?' (Size = 4000), @p4='?' (DbType = Int32), @p5='?' (DbType = Boolean), @p6='?' (Size = 255), @p7='?' (Size = 4000), @p8='?' (DbType = DateTime), @p9='?' (DbType = Int32), @p10='?' (Size = 4000), @p11='?' (DbType = Int32), @p12='?' (DbType = Boolean), @p13='?' (Size = 255), @p14='?' (Size = 4000), @p15='?' (DbType = DateTime), @p16='?' (DbType = Int32), @p17='?' (Size = 4000), @p18='?' (DbType = Int32), @p19='?' (DbType = Boolean), @p20='?' (Size = 255)], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO `EmployeeGroups` (`Color`, `CreatedAt`, `DefaultSiteId`, `Description`, `GroupLeaderId`, `IsActive`, `Name`)
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6);
+SELECT `Id`
+FROM `EmployeeGroups`
+WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+
+INSERT INTO `EmployeeGroups` (`Color`, `CreatedAt`, `DefaultSiteId`, `Description`, `GroupLeaderId`, `IsActive`, `Name`)
+VALUES (@p7, @p8, @p9, @p10, @p11, @p12, @p13);
+SELECT `Id`
+FROM `EmployeeGroups`
+WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+
+INSERT INTO `EmployeeGroups` (`Color`, `CreatedAt`, `DefaultSiteId`, `Description`, `GroupLeaderId`, `IsActive`, `Name`)
+VALUES (@p14, @p15, @p16, @p17, @p18, @p19, @p20);
+SELECT `Id`
+FROM `EmployeeGroups`
+WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+2025-10-28 17:30:09.934 +01:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT `u`.`Id`, `u`.`BadgeCode`, `u`.`CreatedAt`, `u`.`CurrentWorkScheduleId`, `u`.`DefaultSiteId`, `u`.`DepartmentId`, `u`.`Email`, `u`.`FirstName`, `u`.`IsActive`, `u`.`LastName`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UpdatedAt`, `u`.`Username`
+FROM `Users` AS `u`
+WHERE `u`.`Role` = 'Employee'
+2025-10-28 17:30:09.940 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT `e`.`Id`, `e`.`Color`, `e`.`CreatedAt`, `e`.`DefaultSiteId`, `e`.`Description`, `e`.`GroupLeaderId`, `e`.`IsActive`, `e`.`Name`
+FROM `EmployeeGroups` AS `e`
+2025-10-28 17:30:09.957 +01:00 [INF] Executed DbCommand (2ms) [Parameters=[@p0='?' (DbType = Int32), @p1='?' (DbType = DateTime), @p2='?' (Size = 4000), @p3='?' (DbType = Int32), @p4='?' (DbType = Int32), @p5='?' (DbType = DateTime), @p6='?' (Size = 4000), @p7='?' (DbType = Int32), @p8='?' (DbType = Int32), @p9='?' (DbType = DateTime), @p10='?' (Size = 4000), @p11='?' (DbType = Int32), @p12='?' (DbType = Int32), @p13='?' (DbType = DateTime), @p14='?' (Size = 4000), @p15='?' (DbType = Int32), @p16='?' (DbType = Int32), @p17='?' (DbType = DateTime), @p18='?' (Size = 4000), @p19='?' (DbType = Int32), @p20='?' (DbType = Int32), @p21='?' (DbType = DateTime), @p22='?' (Size = 4000), @p23='?' (DbType = Int32), @p24='?' (DbType = Int32), @p25='?' (DbType = DateTime), @p26='?' (Size = 4000), @p27='?' (DbType = Int32), @p28='?' (DbType = Int32), @p29='?' (DbType = DateTime), @p30='?' (Size = 4000), @p31='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO `UserGroups` (`EmployeeGroupId`, `JoinedAt`, `RoleInGroup`, `UserId`)
+VALUES (@p0, @p1, @p2, @p3);
+SELECT `Id`
+FROM `UserGroups`
+WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+
+INSERT INTO `UserGroups` (`EmployeeGroupId`, `JoinedAt`, `RoleInGroup`, `UserId`)
+VALUES (@p4, @p5, @p6, @p7);
+SELECT `Id`
+FROM `UserGroups`
+WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+
+INSERT INTO `UserGroups` (`EmployeeGroupId`, `JoinedAt`, `RoleInGroup`, `UserId`)
+VALUES (@p8, @p9, @p10, @p11);
+SELECT `Id`
+FROM `UserGroups`
+WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+
+INSERT INTO `UserGroups` (`EmployeeGroupId`, `JoinedAt`, `RoleInGroup`, `UserId`)
+VALUES (@p12, @p13, @p14, @p15);
+SELECT `Id`
+FROM `UserGroups`
+WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+
+INSERT INTO `UserGroups` (`EmployeeGroupId`, `JoinedAt`, `RoleInGroup`, `UserId`)
+VALUES (@p16, @p17, @p18, @p19);
+SELECT `Id`
+FROM `UserGroups`
+WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+
+INSERT INTO `UserGroups` (`EmployeeGroupId`, `JoinedAt`, `RoleInGroup`, `UserId`)
+VALUES (@p20, @p21, @p22, @p23);
+SELECT `Id`
+FROM `UserGroups`
+WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+
+INSERT INTO `UserGroups` (`EmployeeGroupId`, `JoinedAt`, `RoleInGroup`, `UserId`)
+VALUES (@p24, @p25, @p26, @p27);
+SELECT `Id`
+FROM `UserGroups`
+WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+
+INSERT INTO `UserGroups` (`EmployeeGroupId`, `JoinedAt`, `RoleInGroup`, `UserId`)
+VALUES (@p28, @p29, @p30, @p31);
+SELECT `Id`
+FROM `UserGroups`
+WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+2025-10-28 17:30:09.962 +01:00 [INF] Created 3 employee groups with members
+2025-10-28 17:30:09.967 +01:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM `Vehicles` AS `v`)
+2025-10-28 17:30:09.974 +01:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT `s`.`Id`, `s`.`Address`, `s`.`City`, `s`.`Code`, `s`.`Country`, `s`.`CreatedAt`, `s`.`IsActive`, `s`.`Latitude`, `s`.`Longitude`, `s`.`Name`, `s`.`Notes`, `s`.`PostalCode`, `s`.`SiteManagerId`
+FROM `Sites` AS `s`
+2025-10-28 17:30:10.010 +01:00 [INF] Executed DbCommand (2ms) [Parameters=[@p0='?' (Size = 4000), @p1='?' (Size = 4000), @p2='?' (DbType = DateTime), @p3='?' (DbType = Int32), @p4='?' (DbType = DateTime), @p5='?' (DbType = DateTime), @p6='?' (DbType = Boolean), @p7='?' (DbType = DateTime), @p8='?' (Size = 255), @p9='?' (DbType = Int32), @p10='?' (Size = 4000), @p11='?' (DbType = DateTime), @p12='?' (Size = 4000), @p13='?' (Size = 255), @p14='?' (DbType = DateTime), @p15='?' (Size = 4000), @p16='?' (DbType = Int32), @p17='?' (Size = 4000), @p18='?' (Size = 4000), @p19='?' (DbType = DateTime), @p20='?' (DbType = Int32), @p21='?' (DbType = DateTime), @p22='?' (DbType = DateTime), @p23='?' (DbType = Boolean), @p24='?' (DbType = DateTime), @p25='?' (Size = 255), @p26='?' (DbType = Int32), @p27='?' (Size = 4000), @p28='?' (DbType = DateTime), @p29='?' (Size = 4000), @p30='?' (Size = 255), @p31='?' (DbType = DateTime), @p32='?' (Size = 4000), @p33='?' (DbType = Int32), @p34='?' (Size = 4000), @p35='?' (Size = 4000), @p36='?' (DbType = DateTime), @p37='?' (DbType = Int32), @p38='?' (DbType = DateTime), @p39='?' (DbType = DateTime), @p40='?' (DbType = Boolean), @p41='?' (DbType = DateTime), @p42='?' (Size = 255), @p43='?' (DbType = Int32), @p44='?' (Size = 4000), @p45='?' (DbType = DateTime), @p46='?' (Size = 4000), @p47='?' (Size = 255), @p48='?' (DbType = DateTime), @p49='?' (Size = 4000), @p50='?' (DbType = Int32), @p51='?' (Size = 4000), @p52='?' (Size = 4000), @p53='?' (DbType = DateTime), @p54='?' (DbType = Int32), @p55='?' (DbType = DateTime), @p56='?' (DbType = DateTime), @p57='?' (DbType = Boolean), @p58='?' (DbType = DateTime), @p59='?' (Size = 255), @p60='?' (DbType = Int32), @p61='?' (Size = 4000), @p62='?' (DbType = DateTime), @p63='?' (Size = 4000), @p64='?' (Size = 255), @p65='?' (DbType = DateTime), @p66='?' (Size = 4000), @p67='?' (DbType = Int32), @p68='?' (Size = 4000), @p69='?' (Size = 4000), @p70='?' (DbType = DateTime), @p71='?' (DbType = Int32), @p72='?' (DbType = DateTime), @p73='?' (DbType = DateTime), @p74='?' (DbType = Boolean), @p75='?' (DbType = DateTime), @p76='?' (Size = 255), @p77='?' (DbType = Int32), @p78='?' (Size = 4000), @p79='?' (DbType = DateTime), @p80='?' (Size = 4000), @p81='?' (Size = 255), @p82='?' (DbType = DateTime), @p83='?' (Size = 4000), @p84='?' (DbType = Int32), @p85='?' (Size = 4000), @p86='?' (Size = 4000), @p87='?' (DbType = DateTime), @p88='?' (DbType = Int32), @p89='?' (DbType = DateTime), @p90='?' (DbType = DateTime), @p91='?' (DbType = Boolean), @p92='?' (DbType = DateTime), @p93='?' (Size = 255), @p94='?' (DbType = Int32), @p95='?' (Size = 4000), @p96='?' (DbType = DateTime), @p97='?' (Size = 4000), @p98='?' (Size = 255), @p99='?' (DbType = DateTime), @p100='?' (Size = 4000), @p101='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO `Vehicles` (`Brand`, `Color`, `CreatedAt`, `CurrentSiteId`, `InspectionExpiryDate`, `InsuranceExpiryDate`, `IsActive`, `LastMaintenanceDate`, `LicensePlate`, `Mileage`, `Model`, `NextMaintenanceDate`, `Notes`, `Status`, `TaxExpiryDate`, `VehicleType`, `Year`)
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9, @p10, @p11, @p12, @p13, @p14, @p15, @p16);
+SELECT `Id`
+FROM `Vehicles`
+WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+
+INSERT INTO `Vehicles` (`Brand`, `Color`, `CreatedAt`, `CurrentSiteId`, `InspectionExpiryDate`, `InsuranceExpiryDate`, `IsActive`, `LastMaintenanceDate`, `LicensePlate`, `Mileage`, `Model`, `NextMaintenanceDate`, `Notes`, `Status`, `TaxExpiryDate`, `VehicleType`, `Year`)
+VALUES (@p17, @p18, @p19, @p20, @p21, @p22, @p23, @p24, @p25, @p26, @p27, @p28, @p29, @p30, @p31, @p32, @p33);
+SELECT `Id`
+FROM `Vehicles`
+WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+
+INSERT INTO `Vehicles` (`Brand`, `Color`, `CreatedAt`, `CurrentSiteId`, `InspectionExpiryDate`, `InsuranceExpiryDate`, `IsActive`, `LastMaintenanceDate`, `LicensePlate`, `Mileage`, `Model`, `NextMaintenanceDate`, `Notes`, `Status`, `TaxExpiryDate`, `VehicleType`, `Year`)
+VALUES (@p34, @p35, @p36, @p37, @p38, @p39, @p40, @p41, @p42, @p43, @p44, @p45, @p46, @p47, @p48, @p49, @p50);
+SELECT `Id`
+FROM `Vehicles`
+WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+
+INSERT INTO `Vehicles` (`Brand`, `Color`, `CreatedAt`, `CurrentSiteId`, `InspectionExpiryDate`, `InsuranceExpiryDate`, `IsActive`, `LastMaintenanceDate`, `LicensePlate`, `Mileage`, `Model`, `NextMaintenanceDate`, `Notes`, `Status`, `TaxExpiryDate`, `VehicleType`, `Year`)
+VALUES (@p51, @p52, @p53, @p54, @p55, @p56, @p57, @p58, @p59, @p60, @p61, @p62, @p63, @p64, @p65, @p66, @p67);
+SELECT `Id`
+FROM `Vehicles`
+WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+
+INSERT INTO `Vehicles` (`Brand`, `Color`, `CreatedAt`, `CurrentSiteId`, `InspectionExpiryDate`, `InsuranceExpiryDate`, `IsActive`, `LastMaintenanceDate`, `LicensePlate`, `Mileage`, `Model`, `NextMaintenanceDate`, `Notes`, `Status`, `TaxExpiryDate`, `VehicleType`, `Year`)
+VALUES (@p68, @p69, @p70, @p71, @p72, @p73, @p74, @p75, @p76, @p77, @p78, @p79, @p80, @p81, @p82, @p83, @p84);
+SELECT `Id`
+FROM `Vehicles`
+WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+
+INSERT INTO `Vehicles` (`Brand`, `Color`, `CreatedAt`, `CurrentSiteId`, `InspectionExpiryDate`, `InsuranceExpiryDate`, `IsActive`, `LastMaintenanceDate`, `LicensePlate`, `Mileage`, `Model`, `NextMaintenanceDate`, `Notes`, `Status`, `TaxExpiryDate`, `VehicleType`, `Year`)
+VALUES (@p85, @p86, @p87, @p88, @p89, @p90, @p91, @p92, @p93, @p94, @p95, @p96, @p97, @p98, @p99, @p100, @p101);
+SELECT `Id`
+FROM `Vehicles`
+WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+2025-10-28 17:30:10.019 +01:00 [WRN] The query uses a row limiting operator ('Skip'/'Take') without an 'OrderBy' operator. This may lead to unpredictable results. If the 'Distinct' operator is used after 'OrderBy', then make sure to use the 'OrderBy' operator after 'Distinct' as the ordering would otherwise get erased.
+2025-10-28 17:30:10.026 +01:00 [INF] Executed DbCommand (1ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT `u`.`Id`, `u`.`BadgeCode`, `u`.`CreatedAt`, `u`.`CurrentWorkScheduleId`, `u`.`DefaultSiteId`, `u`.`DepartmentId`, `u`.`Email`, `u`.`FirstName`, `u`.`IsActive`, `u`.`LastName`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UpdatedAt`, `u`.`Username`
+FROM `Users` AS `u`
+WHERE `u`.`Role` = 'Employee'
+LIMIT @__p_0
+2025-10-28 17:30:10.048 +01:00 [INF] Executed DbCommand (2ms) [Parameters=[@p0='?' (DbType = DateTime), @p1='?' (DbType = Int32), @p2='?' (Size = 4000), @p3='?' (Size = 4000), @p4='?' (DbType = DateTime), @p5='?' (DbType = Int32), @p6='?' (DbType = Int32), @p7='?' (DbType = Int32), @p8='?' (DbType = DateTime), @p9='?' (DbType = Int32), @p10='?' (Size = 4000), @p11='?' (Size = 4000), @p12='?' (DbType = DateTime), @p13='?' (DbType = Int32), @p14='?' (DbType = Int32), @p15='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO `VehicleAssignments` (`AssignedAt`, `EndingMileage`, `Notes`, `Purpose`, `ReturnedAt`, `StartingMileage`, `UserId`, `VehicleId`)
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7);
+SELECT `Id`
+FROM `VehicleAssignments`
+WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+
+INSERT INTO `VehicleAssignments` (`AssignedAt`, `EndingMileage`, `Notes`, `Purpose`, `ReturnedAt`, `StartingMileage`, `UserId`, `VehicleId`)
+VALUES (@p8, @p9, @p10, @p11, @p12, @p13, @p14, @p15);
+SELECT `Id`
+FROM `VehicleAssignments`
+WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+2025-10-28 17:30:10.054 +01:00 [INF] Created 6 vehicles with assignments
+2025-10-28 17:30:10.055 +01:00 [INF] Demo data seeding completed successfully!
+2025-10-28 17:30:10.058 +01:00 [INF] Badge System API started successfully!
+2025-10-28 17:30:10.080 +01:00 [INF] User profile is available. Using 'C:\Users\andrea.marcelli\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2025-10-28 17:30:10.144 +01:00 [INF] Now listening on: http://localhost:5000
+2025-10-28 17:30:10.145 +01:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-10-28 17:30:10.145 +01:00 [INF] Hosting environment: Development
+2025-10-28 17:30:10.145 +01:00 [INF] Content root path: C:\Repos\SmartTimbra\BadgeSystem.API

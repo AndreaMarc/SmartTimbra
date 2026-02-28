@@ -1,0 +1,386 @@
+.vehicles-gantt {
+  padding: 20px;
+  max-width: 100%;
+  margin: 0 auto;
+  background: #f8f9fa;
+  min-height: 100vh;
+}
+
+/* Header */
+.gantt-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.gantt-header h1 {
+  font-size: 2rem;
+  margin: 0 0 8px 0;
+  color: #2c3e50;
+}
+
+.gantt-header p {
+  margin: 0;
+  color: #7f8c8d;
+  font-size: 1rem;
+}
+
+/* Controls */
+.gantt-controls {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  margin-bottom: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.view-mode-selector {
+  display: flex;
+  gap: 8px;
+  background: #f8f9fa;
+  padding: 4px;
+  border-radius: 8px;
+}
+
+.view-mode-selector button {
+  padding: 8px 16px;
+  border: none;
+  background: transparent;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  color: #7f8c8d;
+}
+
+.view-mode-selector button.active {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.view-mode-selector button:hover:not(.active) {
+  background: #e9ecef;
+}
+
+.period-navigation {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.period-navigation button {
+  padding: 8px 16px;
+  border: 1px solid #dee2e6;
+  background: white;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  color: #495057;
+}
+
+.period-navigation button:hover {
+  background: #f8f9fa;
+  border-color: #adb5bd;
+}
+
+.period-navigation .btn-today {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+}
+
+.period-navigation .btn-today:hover {
+  background: linear-gradient(135deg, #5568d3 0%, #6a3f8f 100%);
+}
+
+.current-period {
+  padding: 8px 16px;
+  font-weight: 600;
+  color: #2c3e50;
+  background: #e9ecef;
+  border-radius: 6px;
+  min-width: 200px;
+  text-align: center;
+}
+
+/* Gantt Container */
+.gantt-container {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  overflow-x: auto;
+  overflow-y: visible;
+  margin-bottom: 24px;
+}
+
+.gantt-chart {
+  min-width: 1200px;
+}
+
+/* Timeline Header */
+.gantt-timeline-header {
+  display: flex;
+  border-bottom: 2px solid #dee2e6;
+  background: #f8f9fa;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.gantt-row-header {
+  width: 220px;
+  min-width: 220px;
+  padding: 12px 16px;
+  font-weight: 600;
+  color: #2c3e50;
+  background: #f8f9fa;
+  border-right: 2px solid #dee2e6;
+  position: sticky;
+  left: 0;
+  z-index: 11;
+}
+
+.gantt-timeline {
+  flex: 1;
+  display: flex;
+  position: relative;
+}
+
+.timeline-cell {
+  flex: 1;
+  min-width: 40px;
+  border-right: 1px solid #e9ecef;
+  padding: 8px 4px;
+  text-align: center;
+  font-size: 0.85rem;
+  color: #6c757d;
+}
+
+.timeline-cell.today {
+  background: rgba(102, 126, 234, 0.1);
+  border-right: 2px solid #667eea;
+}
+
+.timeline-day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.day-name {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: #495057;
+}
+
+.day-number {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #2c3e50;
+}
+
+.timeline-day-compact {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.timeline-week {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #6c757d;
+}
+
+/* Gantt Rows */
+.gantt-row {
+  display: flex;
+  border-bottom: 1px solid #e9ecef;
+  min-height: 60px;
+  transition: background 0.2s;
+}
+
+.gantt-row:hover {
+  background: #f8f9fa;
+}
+
+.gantt-row .gantt-row-header {
+  display: flex;
+  align-items: center;
+  border-bottom: none;
+  background: white;
+}
+
+.gantt-row:hover .gantt-row-header {
+  background: #f8f9fa;
+}
+
+.vehicle-label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.vehicle-plate-label {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #2c3e50;
+  font-family: 'Courier New', monospace;
+}
+
+.vehicle-model-label {
+  font-size: 0.8rem;
+  color: #7f8c8d;
+}
+
+/* Assignment Bars */
+.gantt-row .gantt-timeline {
+  position: relative;
+  padding: 8px 0;
+}
+
+.assignment-bar {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 32px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(102, 126, 234, 0.3);
+}
+
+.assignment-bar:hover {
+  transform: translateY(-50%) scale(1.02);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+  z-index: 5;
+  height: 36px;
+}
+
+.assignment-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: white;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.user-name {
+  font-weight: 700;
+}
+
+.assignment-note {
+  font-weight: 400;
+  opacity: 0.9;
+  font-size: 0.8rem;
+}
+
+/* Legend */
+.gantt-legend {
+  background: white;
+  padding: 16px 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.gantt-legend h4 {
+  margin: 0 0 12px 0;
+  font-size: 0.95rem;
+  color: #2c3e50;
+}
+
+.legend-items {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  color: #495057;
+}
+
+.legend-color {
+  width: 24px;
+  height: 16px;
+  border-radius: 4px;
+}
+
+.legend-color.assignment-active {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.legend-color.today-marker {
+  background: rgba(102, 126, 234, 0.3);
+  border: 2px solid #667eea;
+}
+
+/* Buttons */
+.btn-secondary {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: #ecf0f1;
+  color: #2c3e50;
+}
+
+.btn-secondary:hover {
+  background: #bdc3c7;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .gantt-header {
+    flex-direction: column;
+  }
+
+  .gantt-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .period-navigation {
+    flex-direction: column;
+  }
+
+  .current-period {
+    width: 100%;
+  }
+
+  .gantt-row-header {
+    width: 150px;
+    min-width: 150px;
+    font-size: 0.85rem;
+  }
+
+  .timeline-cell {
+    min-width: 30px;
+  }
+}

@@ -1,0 +1,68 @@
+.status-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+/* Overtime Status */
+.status-badge.overtime-pending {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.status-badge.overtime-approved {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.status-badge.overtime-rejected {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+/* Workload Status */
+.status-badge.workload-overworked {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.status-badge.workload-balanced {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.status-badge.workload-underworked {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+/* Alert Severity */
+.status-badge.alert-severity-critical {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.status-badge.alert-severity-warning {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.status-badge.alert-severity-info {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+/* Alert Status */
+.status-badge.alert-status-active {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.status-badge.alert-status-resolved {
+  background: #d1fae5;
+  color: #065f46;
+}

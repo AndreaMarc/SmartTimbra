@@ -1,0 +1,302 @@
+.map-view {
+  padding: 20px;
+}
+
+.map-loading,
+.map-empty {
+  background: white;
+  border-radius: 12px;
+  padding: 60px 20px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.map-loading {
+  color: #6b7280;
+  font-size: 16px;
+}
+
+.map-empty p {
+  color: #6b7280;
+  font-size: 16px;
+  margin: 0;
+}
+
+.map-info {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 24px;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+.map-icon {
+  font-size: 48px;
+  flex-shrink: 0;
+}
+
+.map-description h3 {
+  margin: 0 0 8px 0;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.map-description p {
+  margin: 0 0 8px 0;
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+.map-upgrade-note {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.sites-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+  gap: 20px;
+}
+
+.site-card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+}
+
+.site-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+.site-card.good {
+  border-color: #10b981;
+}
+
+.site-card.low {
+  border-color: #f59e0b;
+}
+
+.site-card-header {
+  display: flex;
+  gap: 12px;
+  padding: 20px;
+  border-bottom: 2px solid #e5e7eb;
+  background: linear-gradient(135deg, #f9fafb 0%, #f3f4f6 100%);
+}
+
+.site-icon {
+  font-size: 32px;
+  flex-shrink: 0;
+}
+
+.site-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.site-info h4 {
+  margin: 0 0 8px 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.site-stats-inline {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.stat-present {
+  color: #10b981;
+}
+
+.stat-absent {
+  color: #ef4444;
+}
+
+.stat-separator {
+  color: #9ca3af;
+}
+
+.site-card-body {
+  padding: 20px;
+}
+
+.presence-bar {
+  width: 100%;
+  height: 10px;
+  background: #e5e7eb;
+  border-radius: 5px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.presence-fill {
+  height: 100%;
+  transition: width 0.5s ease, background-color 0.3s ease;
+  border-radius: 5px;
+}
+
+.site-percentage {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: 8px;
+  padding: 12px;
+  background: #f9fafb;
+  border-radius: 8px;
+  margin-bottom: 16px;
+}
+
+.percentage-value {
+  font-size: 32px;
+  font-weight: 700;
+  color: #4f46e5;
+}
+
+.percentage-label {
+  font-size: 14px;
+  color: #6b7280;
+  font-weight: 500;
+}
+
+.site-employee-list {
+  border-top: 2px solid #e5e7eb;
+  padding-top: 16px;
+}
+
+.employee-list-header {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1f2937;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.employee-list-scrollable {
+  max-height: 200px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.employee-list-scrollable::-webkit-scrollbar {
+  width: 6px;
+}
+
+.employee-list-scrollable::-webkit-scrollbar-track {
+  background: #f3f4f6;
+  border-radius: 3px;
+}
+
+.employee-list-scrollable::-webkit-scrollbar-thumb {
+  background: #9ca3af;
+  border-radius: 3px;
+}
+
+.employee-list-scrollable::-webkit-scrollbar-thumb:hover {
+  background: #6b7280;
+}
+
+.employee-list-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: #f9fafb;
+  border-radius: 6px;
+  font-size: 13px;
+  transition: background 0.2s;
+}
+
+.employee-list-item:hover {
+  background: #f3f4f6;
+}
+
+.employee-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.employee-list-item.present .employee-status-dot {
+  background: #10b981;
+}
+
+.employee-list-item.absent .employee-status-dot {
+  background: #ef4444;
+}
+
+.employee-name {
+  flex: 1;
+  font-weight: 500;
+  color: #1f2937;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.employee-time {
+  font-size: 12px;
+  color: #6b7280;
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+  .map-view {
+    padding: 12px;
+  }
+
+  .map-info {
+    padding: 16px;
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .map-icon {
+    font-size: 36px;
+  }
+
+  .map-description h3 {
+    font-size: 20px;
+  }
+
+  .sites-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .site-card-header {
+    padding: 16px;
+  }
+
+  .site-card-body {
+    padding: 16px;
+  }
+
+  .percentage-value {
+    font-size: 28px;
+  }
+
+  .employee-list-scrollable {
+    max-height: 150px;
+  }
+}
